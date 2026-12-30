@@ -1,0 +1,30 @@
+.table {
+  position: relative;
+}
+/* Behind the page, with the same size as before, so the canvas does not have to be rebuilt */
+.parked {
+  position: fixed;
+  top: 3.5rem;
+  right: 0;
+  left: 0;
+  pointer-events: none;
+}
+.page {
+  position: relative;
+}
+.loading {
+  position: relative;
+  height: calc(100svh - 3.5rem);
+}
+.sheet {
+  position: fixed;
+  inset: -2rem -3rem;
+  z-index: 30;
+  background: linear-gradient(90deg, rgb(70 42 12 / 60%), transparent 9%, transparent 91%, rgb(70 42 12 / 60%)), var(--bg-parchment);
+  visibility: hidden;
+}
+@media (max-width: 47.99rem) {
+  .parked {
+    top: 6.25rem;
+  }
+}

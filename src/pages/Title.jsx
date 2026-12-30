@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { duck } from '../audio/sound.js'
 import realm, { getKingdom, getProjects } from '../lib/content.js'
 import { prefersReducedMotion } from '../lib/motion.js'
@@ -30,7 +30,9 @@ let played = false
 
 export default function Title() {
   const navigate = useNavigate()
+  const { state: request } = useLocation()
   const quality = useGame((state) => state.quality)
+  const covered = useGame((state) => state.covered)
   const introSeen = useGame((state) => state.introSeen)
   const { seeIntro, setCinematic } = useGame.getState()
   const [still, setStill] = useState(false) // the 3D scene failed
@@ -124,6 +126,15 @@ export default function Title() {
     setShort(false)
     setStage('intro')
   }
+  // "Replay the intro" in the settings, here or on another page
+  const answered = useRef(null)
+  useEffect(() => {
+    if (!request?.replay || answered.current === request.replay || flat || sceneProgress < 1) return
+    answered.current = request.replay
+    window.history.replaceState({ ...window.history.state, usr: null }, '')
+    setShort(false)
+    setStage('intro')
+  }, [request, flat, sceneProgress])
   const failed = () => {
     setStill(true)
     skip()
@@ -131,7 +142,6 @@ export default function Title() {
 
   return (
     <>
-      <title>{`${realm.name} | ${realm.title}`}</title>
       <section
         className={`${styles.stage} ${flat ? styles.still : ''}`}
         ref={section}
@@ -144,7 +154,7 @@ export default function Title() {
           <SceneBoundary fallback={null} onError={failed}>
             <Suspense fallback={null}>
               <div className={`${styles.scene} ${sceneProgress === 1 ? styles.shown : ''}`}>
-                <IntroScene shot={shot} kingdoms={realm.kingdoms} quality={quality} active={onScreen} onProgress={setSceneProgress} />
+                <IntroScene shot={shot} kingdoms={realm.kingdoms} quality={quality} active={onScreen && !covered} onProgress={setSceneProgress} />
               </div>
             </Suspense>
           </SceneBoundary>

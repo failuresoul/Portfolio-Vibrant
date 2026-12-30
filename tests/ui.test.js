@@ -72,9 +72,15 @@ test('roman numerals', () => {
   expect([1, 2, 4, 9, 14].map(roman)).toEqual(['I', 'II', 'IV', 'IX', 'XIV'])
 })
 
-test('quests finish by path or by visiting every kingdom', () => {
-  const quests = [{ id: 'a', goal: { path: '/works/' } }, { id: 'b', goal: { allKingdoms: true } }]
-  const at = (pathname, count) => finishedQuests(quests, { pathname, visitedKingdoms: Array(count).fill('x'), kingdomCount: 7 })
+test('quests finish by path, kingdoms, episodes or a whole season', () => {
+  const quests = [{ id: 'a', goal: { path: '/works/' } }, { id: 'b', goal: { allKingdoms: true } }, { id: 'c', goal: { episodes: 1 } }, { id: 'd', goal: { season: true } }, { id: 'e', goal: { raven: true } }]
+  const seasons = [{ id: 'k', slugs: ['x', 'y'] }, ...Array(6).fill({ id: 'empty', slugs: [] })]
+  const watch = (...watchedEpisodes) => finishedQuests(quests, { pathname: '/', visitedKingdoms: [], watchedEpisodes, seasons })
+  expect(watch()).toEqual([])
+  expect(finishedQuests(quests, { pathname: '/', visitedKingdoms: [], ravenSent: true, seasons })).toEqual(['e'])
+  expect(watch('k/x')).toEqual(['c'])
+  expect(watch('k/x', 'k/y')).toEqual(['c', 'd'])
+  const at = (pathname, count) => finishedQuests(quests, { pathname, visitedKingdoms: Array(count).fill('x'), seasons })
   expect(at('/works/judgemate', 0)).toEqual(['a'])
   expect(at('/', 7)).toEqual(['b'])
   expect(at('/', 6)).toEqual([])

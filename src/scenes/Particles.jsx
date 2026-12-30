@@ -1,7 +1,7 @@
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import { AdditiveBlending, Color, NormalBlending } from 'three'
-import { seeded } from './textures.js'
+import { seeded } from './random.js'
 
 const vertexShader = `
   attribute float seed;

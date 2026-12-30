@@ -10,10 +10,11 @@
   background-size: auto;
 }
 .sheet a {
-  color: var(--crimson);
+  color: #5f1313;
 }
 .roll {
   position: absolute;
+  top: 0;
   left: -0.5rem;
   right: -0.5rem;
   height: 2rem;

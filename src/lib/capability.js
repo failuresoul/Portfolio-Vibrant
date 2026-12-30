@@ -1,8 +1,10 @@
+import { prefersReducedMotion } from './motion.js'
+
 // Picks the default graphics quality. Unknown values (deviceMemory is Chromium only) never raise it to 'high'.
 export function pickQuality({ webgl2, reducedMotion, saveData, memory, width }) {
-  // Small screens get the 2D map until the 3D scene can be panned by touch: its labels overlap there
-  if (!webgl2 || reducedMotion || saveData || memory <= 2 || width < 768) return '2d'
+  if (!webgl2 || reducedMotion || saveData || memory <= 2) return '2d'
   if (memory <= 4) return 'low'
+  // Phones have the pixels but not the cooling for 'high'
   if (memory >= 8 && width >= 1280) return 'high'
   return 'medium'
 }
@@ -21,7 +23,7 @@ function hasWebGL2() {
 export const detectQuality = () =>
   pickQuality({
     webgl2: hasWebGL2(),
-    reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    reducedMotion: prefersReducedMotion(),
     saveData: Boolean(navigator.connection?.saveData),
     memory: navigator.deviceMemory,
     width: window.innerWidth,

@@ -1,0 +1,31 @@
+.chamber {
+  position: relative;
+  width: min(100%, 25rem);
+  aspect-ratio: 1;
+}
+.chamber > svg {
+  width: 100%;
+}
+.chamber ul {
+  padding: 0;
+  list-style: none;
+}
+.chamber li {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.chamber a {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 2px solid var(--gold);
+  background: color-mix(in srgb, var(--tint) 70%, #000);
+}
+.chamber a:hover {
+  background: #8a6420;
+}
+.chamber a svg {
+  width: 2.125rem;
+  fill: #ffe2a6;
+}

@@ -18,6 +18,7 @@ function buildProject(project, demo) {
   return {
     ...project,
     demo: demo ?? null,
+    year: parseDate(project.period)?.year ?? null,
     code: [
       ...(project.repo ? [{ label: project.repoLabel ?? 'Source code', url: repoUrl(project.repo) }] : []),
       ...(project.moreRepos ?? []).map(({ label, repo }) => ({ label, url: repoUrl(repo) })),
@@ -27,11 +28,11 @@ function buildProject(project, demo) {
 
 function buildArmory(projects, groups, { aliases, exclude }) {
   const weapons = new Map()
-  for (const { slug, title, stack } of projects) {
+  for (const { slug, title, link, stack } of projects) {
     for (const item of stack.filter((name) => !exclude.includes(name))) {
       const name = aliases[item] ?? item
       if (!weapons.has(name)) weapons.set(name, { name, projects: [] })
-      weapons.get(name).projects.push({ slug, title })
+      weapons.get(name).projects.push({ slug, title, link, kingdom: link.split('/')[2] })
     }
   }
   const all = [...weapons.values()].sort((a, b) => b.projects.length - a.projects.length || a.name.localeCompare(b.name))
@@ -41,11 +42,12 @@ function buildArmory(projects, groups, { aliases, exclude }) {
     .filter(({ skills }) => skills.length > 0)
 }
 
-function buildSeasons({ projects, experience, achievements, education }, todos) {
+function buildSeasons({ projects, battles, experience, achievements, education }, todos) {
   const events = [
-    ...projects.map(({ slug, title, oneLiner, period }) => ({
-      id: slug, type: 'Project', title, text: oneLiner, date: period, link: `/works/${slug}`,
+    ...projects.map(({ slug, title, oneLiner, period, link }) => ({
+      id: slug, type: 'Project', title, text: oneLiner, date: period, link,
     })),
+    ...battles.map(({ id, title, year, venue, link }) => ({ id: `paper ${id}`, type: 'Paper', title, text: venue, date: year, link })),
     ...education.map(({ degree, school, start }) => ({ id: degree, type: 'Education', title: degree, text: school, date: start })),
     ...experience.map(({ title, org, start }) => ({ id: org, type: 'Club', title, text: org, date: start })),
     ...achievements.map(({ title, event, year }) => ({ id: event, type: 'Award', title, text: event, date: year })),
@@ -55,22 +57,27 @@ function buildSeasons({ projects, experience, achievements, education }, todos) 
       todos.push(`chronicle: no date for ${event.title}`)
       return []
     }
-    return [{ ...event, ...start, season: seasonName(start.month) }]
+    // December belongs to the winter that ends in the next year, but keeps its own year here
+    const when = start.month === null ? `${start.year}` : `${MONTHS[start.month]} ${start.year}`
+    return [{ ...event, ...start, when, season: seasonName(start.month) }]
   })
-  const years = [...new Set(events.map(({ year }) => year))].sort((a, b) => b - a)
-  return years.map((year) => ({
-    year,
-    events: events.filter((event) => event.year === year).sort((a, b) => order(b) - order(a)),
-  }))
+  // One panel per season, newest first. Events with only a year come after the seasons of that year.
+  const panels = new Map()
+  for (const event of events.toSorted((a, b) => b.year - a.year || (b.month ?? -1) - (a.month ?? -1))) {
+    const key = `${event.season} ${event.year}`
+    if (!panels.has(key)) panels.set(key, { year: event.year, season: event.season, events: [] })
+    panels.get(key).events.push(event)
+  }
+  return [...panels.values()]
 }
 
 export function buildRealm(content) {
   const todos = []
-  const { 'realm.config': config, resume, experience, achievements, publications } = content
+  const { 'realm.config': config, resume, experience, achievements, publications, now } = content
   const { kingdoms: kingdomConfig, demos, skillOrder, armory, supervisors, ...site } = config
   const allSlugs = new Set(content.projects.map(({ slug }) => slug))
   // A project without a one-line description is a draft and stays hidden
-  const projects = content.projects.filter(({ oneLiner }) => oneLiner).map((item) => buildProject(item, demos[item.slug]))
+  const described = content.projects.filter(({ oneLiner }) => oneLiner).map((item) => buildProject(item, demos[item.slug]))
   const skillGroups = skillOrder.map((label) => resume.home.skills.find((group) => group.label === label)).filter(Boolean)
 
   const kingdoms = kingdomConfig.map((kingdom) => {
@@ -81,20 +88,34 @@ export function buildRealm(content) {
       if (!publications.some((item) => item.id === id)) todos.push(`realm.config[${kingdom.id}]: publication "${id}" does not exist`)
     }
     const own = {
-      projects: projects.filter(({ slug }) => kingdom.projects.includes(slug)).map(({ slug }) => slug),
+      projects: described.filter(({ slug }) => kingdom.projects.includes(slug)).map(({ slug }) => slug),
       publications: publications.filter(({ id }) => kingdom.publications.includes(id)).map(({ id }) => id),
     }
     own.projects.sort((a, b) => kingdom.projects.indexOf(a) - kingdom.projects.indexOf(b))
     // Earliest known date of the kingdom's work
     const dates = [
       ...(kingdom.origin ? [resume.education[0].start] : []),
-      ...projects.filter(({ slug }) => own.projects.includes(slug)).map(({ period }) => period),
+      ...described.filter(({ slug }) => own.projects.includes(slug)).map(({ period }) => period),
       ...publications.filter(({ id }) => own.publications.includes(id)).map(({ year }) => year),
     ].map((date) => parseDate(date)).filter(Boolean).sort((a, b) => order(a) - order(b))
     if (!dates.length) todos.push(`realm.config[${kingdom.id}]: no project or publication has a date`)
     const [first] = dates
-    return { ...kingdom, ...own, since: first ? { year: first.year, season: seasonName(first.month) } : null }
+    // Every project and paper is one episode. A paper that shares its name with a project gets a longer address.
+    const episodes = [
+      ...own.projects.map((slug) => ({ slug, kind: 'project', ref: slug })),
+      ...own.publications.map((id) => ({ slug: own.projects.includes(id) ? `${id}-paper` : id, kind: 'paper', ref: id })),
+    ]
+    return { ...kingdom, ...own, episodes, since: first ? { year: first.year, season: seasonName(first.month) } : null }
   })
+
+  const linkOf = (kind, ref) => {
+    for (const { id, episodes } of kingdoms) {
+      const episode = episodes.find((item) => item.kind === kind && item.ref === ref)
+      if (episode) return kind === 'paper' ? `/battle/${ref}` : `/kingdom/${id}/${episode.slug}`
+    }
+    return null
+  }
+  const projects = described.map((project) => ({ ...project, link: linkOf('project', project.slug) }))
 
   const battles = publications.flatMap((item) => {
     const kingdom = kingdoms.find((entry) => entry.publications.includes(item.id))
@@ -102,7 +123,16 @@ export function buildRealm(content) {
       todos.push(`battles: publication "${item.id}" is not linked to a kingdom, so it is hidden`)
       return []
     }
-    return [{ ...item, kingdom: kingdom.id }]
+    // The project behind the paper has the same repo. It brings the problem, the method and the results.
+    const project = projects.find(({ code }) => code.some(({ url }) => url === item.links.code))
+    if (!project) todos.push(`battles[${item.id}]: no project with the same repo, so the problem and the method are hidden`)
+    return [{
+      ...item,
+      kingdom: kingdom.id,
+      episode: kingdom.episodes.find(({ kind, ref }) => kind === 'paper' && ref === item.id).slug,
+      project: project?.slug ?? null,
+      link: linkOf('paper', item.id),
+    }]
   })
   for (const { slug } of projects) {
     if (!kingdoms.some((kingdom) => kingdom.projects.includes(slug))) todos.push(`works: project "${slug}" is not linked to a kingdom`)
@@ -112,7 +142,7 @@ export function buildRealm(content) {
   const credits = {
     coAuthors: names.map((name) => ({
       name,
-      battles: battles.filter(({ authors }) => authors.includes(name)).map(({ id, title }) => ({ id, title })),
+      battles: battles.filter(({ authors }) => authors.includes(name)).map(({ id, title, link }) => ({ id, title, link })),
     })),
     supervisors,
   }
@@ -121,6 +151,11 @@ export function buildRealm(content) {
     ...site,
     name: resume.name,
     contact: resume.home.contact.details.filter(({ label }) => ['Email', 'LinkedIn', 'GitHub'].includes(label)),
+    links: [
+      ...resume.home.links.filter(({ href }) => href).map(({ label, href }) => ({ label, href, value: href.replace(/^(mailto:|https:\/\/(www\.)?)|\/$/g, '') })),
+      { label: 'Professional site', href: site.simpleVersion, value: site.simpleVersion.replace('https://', '') },
+    ],
+    now,
     education: resume.education,
     experience,
     achievements,
@@ -129,7 +164,7 @@ export function buildRealm(content) {
     kingdoms,
     battles,
     armory: buildArmory(projects, skillGroups, armory),
-    seasons: buildSeasons({ projects, experience, achievements, education: resume.education }, todos),
+    seasons: buildSeasons({ projects, battles, experience, achievements, education: resume.education }, todos),
     credits,
   }
   return { realm, todos }

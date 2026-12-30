@@ -1,0 +1,245 @@
+.table {
+  position: relative;
+  height: calc(100svh - 3.5rem);
+  min-height: 30rem;
+  overflow: clip;
+  background: #0a090b;
+  text-align: left;
+  touch-action: none;
+  user-select: none;
+}
+.pointing canvas {
+  cursor: var(--cursor-lantern);
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+.away {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.cinema {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+.chapter {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: end;
+  background: linear-gradient(transparent 35%, rgb(5 5 6 / 85%)), radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--tint) 70%, transparent), transparent 65%);
+}
+.card {
+  min-height: 0;
+  padding-bottom: clamp(4.5rem, 12vh, 7rem);
+  background: none;
+  text-shadow: 0 2px 10px #000;
+}
+.skip {
+  position: absolute;
+  right: clamp(1rem, 4vw, 2.5rem);
+  bottom: 1.25rem;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--gold);
+  background: rgb(20 21 24 / 85%);
+  color: var(--parchment);
+  font: 600 1rem var(--title);
+}
+.plates {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.plates li {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+}
+.plate {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.3125rem 0.75rem;
+  border: 1px solid #8a7440;
+  background: rgb(20 21 24 / 82%);
+  color: var(--parchment);
+  font: 600 0.9375rem/1.2 var(--title);
+  text-decoration: none;
+  pointer-events: auto;
+}
+.plate svg {
+  width: 1.25rem;
+  fill: #8d8778;
+}
+.visited svg {
+  fill: #ffb52e;
+  filter: drop-shadow(0 0 4px #ff9b1f);
+}
+.active {
+  border-color: var(--gold);
+  background: rgb(79 18 18 / 92%);
+  color: #ffe2a6;
+}
+.state {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.info {
+  position: absolute;
+  top: 50%;
+  right: clamp(1rem, 4vw, 4rem);
+  width: min(25rem, 40vw);
+  transform: translateY(-50%);
+}
+.info > * {
+  pointer-events: auto;
+}
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.head h2 {
+  padding-top: 0.375rem;
+  font-size: var(--text-xl);
+}
+.lore {
+  margin: var(--space-2) 0 var(--space-3);
+  font-style: italic;
+}
+.travel {
+  margin-top: var(--space-4);
+}
+/* The button link sits on iron, not on parchment */
+.travel a {
+  color: var(--parchment);
+}
+.halls {
+  position: absolute;
+  top: 0.75rem;
+  left: clamp(0.75rem, 3vw, 2.5rem);
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.halls a {
+  padding: 0.375rem 0.75rem;
+  background: rgb(5 5 6 / 88%);
+  color: #ffdf9e;
+  pointer-events: auto;
+}
+.tools {
+  position: absolute;
+  bottom: 3rem;
+  left: clamp(1rem, 3vw, 2.5rem);
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+.buttons {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+  pointer-events: auto;
+}
+.flat {
+  min-height: 2.75rem;
+  padding: var(--space-1) 0;
+  border: 0;
+  background: none;
+  color: var(--parchment);
+  font: inherit;
+  text-decoration: underline;
+  text-shadow: 0 1px 3px #000;
+}
+.help {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: var(--space-1) var(--space-4);
+  background: rgb(5 5 6 / 65%);
+  color: #cfc6b0;
+  font-size: 1rem;
+  text-align: center;
+}
+@media (max-width: 47.99rem), (max-height: 30rem) {
+  /* Seven names do not fit on a phone: only the chosen kingdom shows its name */
+  .plate {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    justify-content: center;
+    padding: 0.25rem 0.5rem;
+  }
+  .plate svg {
+    width: 1.5rem;
+  }
+  .plate:not(.active) .name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .active {
+    z-index: 1;
+  }
+}
+/* Phones held sideways */
+@media (max-height: 30rem) {
+  .table {
+    min-height: 0;
+  }
+  .info {
+    width: min(22rem, 46vw);
+    max-height: calc(100% - 1rem);
+    overflow-y: auto;
+  }
+  .info > * > * > * {
+    padding: 1.25rem;
+  }
+  .tools {
+    bottom: 0.5rem;
+    grid-template-columns: auto auto;
+    align-items: end;
+  }
+  /* No room here: "All places" in the bar has the same links */
+  .halls,
+  .help {
+    display: none;
+  }
+}
+@media (max-width: 47.99rem) {
+  .table {
+    height: calc(100svh - 6.25rem);
+  }
+  .info {
+    top: auto;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    z-index: 2;
+    width: auto;
+    left: 0.5rem;
+    transform: none;
+  }
+  .tools {
+    bottom: 0.75rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    grid-template-columns: auto 1fr;
+    align-items: end;
+  }
+  .help {
+    display: none;
+  }
+}

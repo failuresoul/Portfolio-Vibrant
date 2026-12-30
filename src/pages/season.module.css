@@ -1,0 +1,110 @@
+.back {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: #f0c26a;
+}
+.label {
+  color: #ffd98a;
+  font: 600 1.125rem var(--title);
+}
+.banner {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.75rem 0;
+}
+.title {
+  max-width: 20em;
+  margin: 0.5rem 0 0.75rem;
+  color: #ffe2a6;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+}
+.lore {
+  max-width: 44rem;
+  font-size: 1.375rem;
+}
+.meta {
+  margin-top: 0.75rem;
+  color: #c9dbe6;
+}
+.body {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 4rem);
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 2.5rem clamp(1rem, 4vw, 2rem) 5rem;
+}
+.body h2 {
+  font-size: 1.75rem;
+}
+.recap {
+  max-width: 46rem;
+  padding-left: 1.5rem;
+  border-left: 3px solid var(--crimson);
+}
+.recap p {
+  margin-top: 0.75rem;
+  font-size: 1.25rem;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-bottom: 1.5rem;
+}
+.head p {
+  color: var(--frost);
+}
+.episodes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.origin p:last-child {
+  margin-top: 1.5rem;
+}
+.part {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 0.75rem 3rem;
+}
+.part h2 {
+  color: var(--gold);
+  font-size: 1.5rem;
+}
+.part h2 span {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--frost);
+  font: 400 1.0625rem var(--body);
+}
+.part > div {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 44rem;
+  font-size: 1.25rem;
+}
+.part ul {
+  padding-left: 1.25rem;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.end {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid #45423a;
+}
+@media (max-width: 47.99rem) {
+  .part {
+    grid-template-columns: 1fr;
+  }
+}

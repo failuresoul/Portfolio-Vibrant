@@ -80,7 +80,7 @@ const panelText = (
   <>
     <h3>By order of the forge</h3>
     <p>
-      Every blade is tested before it leaves the hall. Read about <a href="/works/educore-lms">EduCore LMS</a>.
+      Every blade is tested before it leaves the hall. Read about <a href="/kingdom/iron-forge/educore-lms">EduCore LMS</a>.
     </p>
   </>
 )
@@ -93,7 +93,6 @@ export default function UiKit() {
 
   return (
     <div className={styles.kit}>
-      <title>{`UI kit | ${realm.name}`}</title>
       <meta name="robots" content="noindex" />
       <h1>The armorer's bench</h1>
       <p className={styles.lead}>Every interface piece, at rest and in motion. The bar at the top of the page is the HUD.</p>

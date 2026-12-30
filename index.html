@@ -4,12 +4,20 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" as="font" type="font/woff2" href="/src/assets/fonts/cinzel-latin-600-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/src/assets/fonts/eb-garamond-latin-400-normal.woff2" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#141518" />
     <meta name="description" content="Software projects by Nurul Absar Shadik, CSE undergraduate at KUET, explored as a medieval realm. Full-stack, mobile and robotics work with case studies and code." />
     <title>Nurul Absar Shadik | The Lantern Crown</title>
   </head>
   <body>
+    <!-- Netlify finds the contact form here at deploy time. The visible one is src/ui/RavenPost.jsx: keep the names the same. -->
+    <form name="raven-post" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="bot-field" />
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

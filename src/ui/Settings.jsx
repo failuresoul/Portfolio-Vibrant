@@ -1,6 +1,8 @@
+import { useNavigate } from 'react-router-dom'
 import { play } from '../audio/sound.js'
 import { detectQuality } from '../lib/capability.js'
 import { useGame } from '../store/useGame.js'
+import IronButton from './IronButton.jsx'
 import Modal from './Modal.jsx'
 import styles from './Settings.module.css'
 
@@ -16,8 +18,19 @@ function Volume({ label, value, onChange, onRelease }) {
 }
 
 export default function Settings({ open, onClose }) {
-  const { soundOn, setSound, musicVolume, sfxVolume, setVolumes, quality, qualityChosen, setQuality, setAutoQuality } = useGame()
+  const { soundOn, setSound, musicVolume, sfxVolume, setVolumes, quality, qualityChosen, setQuality, setAutoQuality, reducedMotion, setReducedMotion, showFps } = useGame()
+  const navigate = useNavigate()
   const changeQuality = ({ target: { value } }) => (value === 'auto' ? setAutoQuality(detectQuality()) : setQuality(value))
+
+  // Less motion also means the parchment map, unless the visitor picked a quality
+  const changeMotion = ({ target: { checked } }) => {
+    setReducedMotion(checked)
+    if (!qualityChosen) setAutoQuality(detectQuality())
+  }
+  const replay = () => {
+    onClose()
+    navigate('/', { state: { replay: Date.now() } })
+  }
 
   return (
     <Modal open={open} onClose={onClose} title="Settings">
@@ -37,6 +50,21 @@ export default function Settings({ open, onClose }) {
           ))}
         </select>
       </label>
+      <label className={styles.row}>
+        Reduce motion
+        <input type="checkbox" checked={reducedMotion} onChange={changeMotion} />
+      </label>
+      {import.meta.env.DEV && (
+        <label className={styles.row}>
+          Show FPS (development)
+          <input type="checkbox" checked={showFps ?? false} onChange={(event) => useGame.setState({ showFps: event.target.checked })} />
+        </label>
+      )}
+      {quality !== '2d' && !reducedMotion && (
+        <div className={styles.replay}>
+          <IronButton onClick={replay}>Replay the intro</IronButton>
+        </div>
+      )}
     </Modal>
   )
 }

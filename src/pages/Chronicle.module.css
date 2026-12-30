@@ -1,0 +1,61 @@
+.head {
+  padding-bottom: 2rem;
+}
+.buttons {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.strip {
+  overflow-x: auto;
+  margin-bottom: 4rem;
+  cursor: grab;
+  scrollbar-color: var(--gold) #1b1c20;
+}
+.strip:active {
+  cursor: grabbing;
+  user-select: none;
+}
+/* Woven cloth with a gold hem */
+.cloth {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  padding: 2.25rem clamp(1rem, 4vw, 3rem);
+  background:
+    repeating-linear-gradient(90deg, var(--gold) 0 10px, transparent 10px 20px) 0 10px / 100% 4px no-repeat,
+    repeating-linear-gradient(90deg, var(--gold) 0 10px, transparent 10px 20px) 0 calc(100% - 10px) / 100% 4px no-repeat,
+    var(--weave),
+    #5a1717;
+  list-style: none;
+}
+.panel {
+  width: min(24rem, 82vw);
+  padding: 0.5rem 1.75rem;
+}
+.panel + .panel {
+  border-left: 3px double var(--gold);
+}
+.panel h2 {
+  color: #ffd98a;
+  font-size: 1.625rem;
+}
+.panel ul {
+  padding: 0;
+  list-style: none;
+}
+.panel ul li {
+  margin-top: 1.25rem;
+}
+.panel strong {
+  display: block;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+.panel a {
+  color: #ffe9c4;
+}
+.panel span {
+  color: #ffd98a;
+}

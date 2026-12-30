@@ -13,12 +13,23 @@
   margin: 0.5rem 1rem 2rem;
   color: var(--frost);
 }
-.loading {
-  height: min(70svh, 44rem);
-  background: var(--iron);
-  display: grid;
-  place-items: center;
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 .toggle {
   margin-top: 1.5rem;
+}
+.realm .halls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.5rem;
+}
+.halls a {
+  padding: 0.5rem;
 }

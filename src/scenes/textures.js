@@ -1,14 +1,6 @@
 import { CanvasTexture, RepeatWrapping, SRGBColorSpace } from 'three'
 import { COAST, COAST_ECHO, HILLS, MAP, RIVER, ROADS } from '../lib/mapShapes.js'
-
-// Always the same "random" numbers, so the scene looks the same every time
-export function seeded(seed) {
-  let state = seed
-  return () => {
-    state = (state * 16807) % 2147483647
-    return state / 2147483647
-  }
-}
+import { seeded } from './random.js'
 
 function paint(width, height, draw) {
   const canvas = document.createElement('canvas')
@@ -115,4 +107,37 @@ export const cloudTexture = () =>
       const distance = random() * 74
       blot(context, 128 + Math.cos(angle) * distance, 128 + Math.sin(angle) * distance, 24 + random() * 30, '255 255 255', 0.16)
     }
+  })
+
+// Rough stone blocks for the hall
+export const stoneTexture = (repeatX, repeatY) => {
+  const texture = paint(512, 512, (context, random) => {
+    context.fillStyle = '#17161a'
+    context.fillRect(0, 0, 512, 512)
+    for (let row = 0; row < 8; row++) {
+      for (let column = -1; column < 4; column++) {
+        const shade = 44 + random() * 26
+        context.fillStyle = `rgb(${shade + 5} ${shade + 2} ${shade})`
+        context.fillRect(column * 128 + (row % 2) * 64 + 3, row * 64 + 3, 122, 58)
+      }
+    }
+    for (let i = 0; i < 220; i++) blot(context, random() * 512, random() * 512, 6 + random() * 40, random() > 0.5 ? '0 0 0' : '150 140 130', 0.13)
+  })
+  texture.wrapS = RepeatWrapping
+  texture.wrapT = RepeatWrapping
+  texture.repeat.set(repeatX, repeatY)
+  return texture
+}
+
+// A banner: cloth in the kingdom's color with its icon in gold, or in ink on light cloth
+export const bannerTexture = (color, icon) =>
+  paint(128, 192, (context) => {
+    context.fillStyle = color
+    context.fillRect(0, 0, 128, 192)
+    const light = context.getImageData(0, 0, 1, 1).data.slice(0, 3).reduce((sum, value) => sum + value, 0) > 330
+    context.fillStyle = light ? '#2A2118' : '#E9BE68'
+    context.fillRect(0, 10, 128, 5)
+    context.translate(22, 48)
+    context.scale(1.5, 1.5)
+    context.fill(new Path2D(icon), 'evenodd')
   })

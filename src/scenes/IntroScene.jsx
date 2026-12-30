@@ -1,78 +1,33 @@
 import { PerformanceMonitor, useProgress } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { AdditiveBlending } from 'three'
+import Flame from './Flame.jsx'
+import Fog from './Fog.jsx'
 import Letter from './Letter.jsx'
 import Particles from './Particles.jsx'
-import { cloudTexture, flameTexture, glowTexture, mapTexture, seeded, woodTexture } from './textures.js'
+import { flameTexture, glowTexture, mapTexture, woodTexture } from './textures.js'
 
 const TABLE = { width: 10, depth: 6.2 }
 const EMBER_BOX = [5, 4, 4]
 const SNOW_BOX = [13, 8, 11]
 const TORCHES = [[-5.6, 0.7, -1.6], [5.6, 0.7, -1.6]]
 const toTable = ({ x, y }) => [(x / 100 - 0.5) * TABLE.width, 0, (y / 100 - 0.5) * TABLE.depth]
-const flicker = (time, seed) => 0.86 + 0.09 * Math.sin(time * 11 + seed) + 0.05 * Math.sin(time * 23.7 + seed * 3)
 
 function Camera({ shot }) {
-  useFrame(({ camera, clock }) => {
+  useFrame(({ camera, clock, size }) => {
     const { camX, camY, camZ, lookX, lookY, lookZ } = shot.current
     const time = clock.elapsedTime
     // A little handheld movement keeps the still shots alive
     camera.position.set(camX + Math.sin(time * 0.31) * 0.03 * camY, camY + Math.sin(time * 0.23) * 0.02, camZ)
     camera.lookAt(lookX, lookY, lookZ)
+    // Portrait screens get a wider lens, so the letter and the map still fit
+    const fov = Math.min(78, 2 * Math.atan(Math.tan(Math.PI / 8) * Math.max(1, 1.15 / (size.width / size.height))) * (180 / Math.PI))
+    if (Math.abs(camera.fov - fov) > 0.1) {
+      Object.assign(camera, { fov })
+      camera.updateProjectionMatrix()
+    }
   })
   return null
-}
-
-function Flame({ position, size, texture, glow, level, power, seed, shot }) {
-  const light = useRef(null)
-  const flame = useRef(null)
-  const halo = useRef(null)
-  useFrame(({ clock }) => {
-    const strength = shot.current[level] * flicker(clock.elapsedTime, seed)
-    light.current.intensity = strength * power * (1 - shot.current.dark * 0.75)
-    flame.current.scale.set(size * 0.42 * Math.min(1, strength + 0.1), size * strength, 1)
-    flame.current.visible = strength > 0.02
-    halo.current.material.opacity = strength * 0.32
-  })
-  return (
-    <group position={position}>
-      <pointLight ref={light} color="#ff9a45" distance={14} decay={1.6} position={[0, size * 0.5, 0]} />
-      <sprite ref={flame} center={[0.5, 0.18]}>
-        <spriteMaterial map={texture} blending={AdditiveBlending} depthWrite={false} transparent />
-      </sprite>
-      <sprite ref={halo} scale={size * 6} position={[0, size * 0.3, 0]}>
-        <spriteMaterial map={glow} color="#ff8a30" blending={AdditiveBlending} depthTest={false} depthWrite={false} transparent />
-      </sprite>
-    </group>
-  )
-}
-
-// Low banks of fog that slide over the map
-function Fog({ shot, count }) {
-  const planes = useRef([])
-  const texture = useMemo(() => cloudTexture(), [])
-  const banks = useMemo(() => {
-    const random = seeded(9)
-    return Array.from({ length: count }, (_, i) => ({
-      x: (random() - 0.5) * 10, y: 0.5 + i * 0.16, z: (random() - 0.5) * 6, size: 5 + random() * 3, speed: 0.08 + random() * 0.12, turn: random() * 6,
-    }))
-  }, [count])
-  useFrame(({ clock }) => {
-    planes.current.forEach((plane, i) => {
-      const { x, speed } = banks[i]
-      plane.visible = shot.current.fog > 0.01
-      plane.position.x = ((((x + clock.elapsedTime * speed + 7) % 14) + 14) % 14) - 7
-      // Invisible at both edges, so the jump back is never seen
-      plane.material.opacity = shot.current.fog * 0.36 * Math.cos((plane.position.x / 14) * Math.PI)
-    })
-  })
-  return banks.map(({ y, z, size, turn }, i) => (
-    <mesh key={i} ref={(node) => void (planes.current[i] = node)} position={[0, y, z]} rotation={[-Math.PI / 2, 0, turn]}>
-      <planeGeometry args={[size, size]} />
-      <meshBasicMaterial map={texture} color="#8fa3b0" transparent depthWrite={false} fog={false} />
-    </mesh>
-  ))
 }
 
 function Towers({ kingdoms }) {

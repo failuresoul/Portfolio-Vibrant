@@ -8,6 +8,16 @@ html:has([data-cinematic='true']) {
   overflow: hidden;
 }
 
+/* The 3D map takes all drags and scrolls, so nothing may lie below it. Contact details are on the council page. */
+html:has([data-immersive]) footer {
+  display: none;
+}
+
+html[data-motion='reduced'] :is(*, *::before, *::after) {
+  animation: none !important;
+  transition: none !important;
+}
+
 *,
 *::before,
 *::after {

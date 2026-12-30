@@ -1,0 +1,86 @@
+.wall {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 19rem;
+  gap: 1rem 2rem;
+}
+.wall h2 {
+  grid-column: 1 / -1;
+}
+.wall h2 span {
+  display: block;
+  color: var(--frost);
+  font: 400 1.1875rem var(--body);
+}
+/* Planks with iron pegs */
+.rack {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 0.75rem;
+  border: 6px solid #3b2514;
+  background: repeating-linear-gradient(90deg, rgb(0 0 0 / 35%) 0 2px, transparent 2px 120px), var(--noise-fold), #4a3019;
+  box-shadow: inset 0 0 40px rgb(0 0 0 / 60%);
+  list-style: none;
+}
+.rack button {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: 100%;
+  padding: 1rem 0.5rem 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--parchment);
+  font: 400 1.0625rem/1.2 var(--body);
+  text-shadow: 0 1px 2px #000;
+}
+.rack svg {
+  width: 4rem;
+  fill: #a9acb3;
+  filter: drop-shadow(3px 5px 3px rgb(0 0 0 / 70%));
+  transition: transform 0.2s;
+}
+.rack button:hover svg,
+.rack [aria-pressed='true'] svg {
+  fill: #ffce6b;
+  transform: translateY(-4px);
+}
+.rack [aria-pressed='true'] {
+  color: #ffe2a6;
+}
+.plaque {
+  align-self: start;
+  padding: 1.5rem;
+  background: var(--bg-parchment);
+  color: var(--ink);
+}
+.plaque h3 {
+  font-size: 1.375rem;
+}
+.plaque ul {
+  margin-top: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+.plaque li + li {
+  margin-top: 0.5rem;
+}
+.plaque a {
+  color: #5f1313;
+}
+@media (max-width: 60rem) {
+  .wall {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rack {
+    grid-template-columns: repeat(auto-fill, minmax(6.25rem, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rack svg {
+    transition: none;
+  }
+}

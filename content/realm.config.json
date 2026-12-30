@@ -23,6 +23,7 @@
       "id": "iron-forge",
       "name": "The Iron Forge",
       "plain": "Software projects",
+      "season": 6,
       "lore": "The capital of the realm. Its fires never go out, and everything made here has to work.",
       "color": "#7A1E1E",
       "icon": "forge",
@@ -43,12 +44,15 @@
         "tiny-computer",
         "churn-prediction"
       ],
-      "publications": []
+      "publications": [
+        "smart-waste-management"
+      ]
     },
     {
       "id": "scholars-keep",
       "name": "Scholars' Keep",
       "plain": "Origin and education",
+      "season": 1,
       "lore": "The oldest tower on the river, where the lantern was first lit.",
       "color": "#D9A441",
       "icon": "keep",
@@ -64,6 +68,7 @@
       "id": "healing-springs",
       "name": "The Healing Springs",
       "plain": "Rehabilitation games",
+      "season": 7,
       "lore": "Warm water under the hills, where tired hands learn to move again.",
       "color": "#5E8C8A",
       "icon": "spring",
@@ -82,6 +87,7 @@
       "id": "quantvale",
       "name": "Quantvale",
       "plain": "Model quantization study",
+      "season": 4,
       "lore": "A valley of careful weighers, who ask how much can be taken away before the truth bends.",
       "color": "#9FB8C8",
       "icon": "scales",
@@ -100,6 +106,7 @@
       "id": "bastion-of-guardrails",
       "name": "Bastion of Guardrails",
       "plain": "LLM safety",
+      "season": 2,
       "lore": "A wall that must hold, whatever alphabet the stranger at the gate writes in.",
       "color": "#2B2D31",
       "icon": "wall",
@@ -118,6 +125,7 @@
       "id": "bangla-marches",
       "name": "The Bangla Marches",
       "plain": "Bangla language processing",
+      "season": 3,
       "lore": "Borderlands where two banners are raised for the same tongue.",
       "color": "#2F6B4F",
       "icon": "banner",
@@ -137,6 +145,7 @@
       "id": "jute-fields",
       "name": "Jute Fields of Ashar",
       "plain": "Crop disease detection",
+      "season": 5,
       "lore": "Tall green fields in the monsoon month, watched leaf by leaf.",
       "color": "#8A8F3C",
       "icon": "leaf",
@@ -202,9 +211,9 @@
     {
       "id": "work",
       "title": "Inspect a finished blade",
-      "text": "Open one project and read how it works.",
+      "text": "Open one episode and read how it was made.",
       "goal": {
-        "path": "/works/"
+        "episodes": 1
       }
     },
     {
@@ -221,6 +230,30 @@
       "text": "Visit all seven kingdoms.",
       "goal": {
         "allKingdoms": true
+      }
+    },
+    {
+      "id": "battle",
+      "title": "Read a battle report",
+      "text": "Open one paper or shared task.",
+      "goal": {
+        "path": "/battle/"
+      }
+    },
+    {
+      "id": "season",
+      "title": "Watch a whole season",
+      "text": "Open every episode of one kingdom.",
+      "goal": {
+        "season": true
+      }
+    },
+    {
+      "id": "raven",
+      "title": "Send a raven",
+      "text": "Write to me with the form in the council chamber.",
+      "goal": {
+        "raven": true
       }
     }
   ]

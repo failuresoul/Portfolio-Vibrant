@@ -4,11 +4,20 @@ import { useEntrance } from '../lib/motion.js'
 import { roman } from '../lib/roman.js'
 import styles from './ChapterCard.module.css'
 
-// `animate` plays the entrance with drums, and lowers the music until it ends
-export default function ChapterCard({ season, episode, title, text, animate = false }) {
+// `animate` plays the entrance with drums, and lowers the music until it ends. `slam` makes that entrance short and hard.
+export default function ChapterCard({ season, episode, title, text, animate = false, slam = false, className = '' }) {
   const card = useRef(null)
 
   useEntrance(card, animate, (gsap) => {
+    if (slam) {
+      gsap
+        .timeline()
+        .from('[data-part=title]', { autoAlpha: 0, scale: 2.4, duration: 0.28, ease: 'power4.in' })
+        .fromTo(card.current, { y: 9 }, { y: 0, duration: 0.5, ease: 'elastic.out(1.4, 0.3)', immediateRender: false })
+        .from('[data-part=line]', { scaleX: 0, duration: 0.5, ease: 'power3.out' }, 0.28)
+        .from('[data-part=number], [data-part=text]', { autoAlpha: 0, duration: 0.4 }, 0.4)
+      return
+    }
     gsap
       .timeline({ defaults: { ease: 'power3.out' } })
       .from('[data-part=line]', { scaleX: 0, duration: 1.2 })
@@ -28,8 +37,8 @@ export default function ChapterCard({ season, episode, title, text, animate = fa
   }, [animate])
 
   return (
-    <div className={styles.card} ref={card}>
-      <p className={styles.number} data-part="number">{`Season ${roman(season)} · Episode ${episode}`}</p>
+    <div className={`${styles.card} ${className}`} ref={card}>
+      <p className={styles.number} data-part="number">{[`Season ${roman(season)}`, episode && `Episode ${episode}`].filter(Boolean).join(' · ')}</p>
       <div className={styles.line} data-part="line" />
       <h2 className={styles.title} data-part="title">
         {title}

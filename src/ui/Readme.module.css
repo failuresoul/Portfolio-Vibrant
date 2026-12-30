@@ -1,0 +1,70 @@
+.readme {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--space-5);
+}
+.readme > div {
+  width: 100%;
+}
+.text {
+  overflow-wrap: anywhere;
+}
+.folded {
+  max-height: 24rem;
+  overflow: hidden;
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+.text > * + * {
+  margin-top: var(--space-4);
+}
+.text :is(h3, h4, h5, h6) {
+  margin: var(--space-6) 0 0;
+  color: var(--ink);
+  font: 600 1.25rem/1.25 var(--title);
+}
+.text h3 {
+  font-size: 1.625rem;
+}
+.text h4 {
+  font-size: 1.4375rem;
+}
+.text > :first-child {
+  margin-top: 0;
+}
+.text :is(ul, ol) {
+  padding-left: 1.5rem;
+}
+.text img {
+  max-width: 100%;
+  height: auto;
+}
+.text :is(pre, table) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.text pre {
+  padding: var(--space-4);
+  background: #2a2118;
+  color: #f0e6cf;
+}
+.text code {
+  font: 0.9375rem/1.5 Consolas, Menlo, monospace;
+}
+.text :is(th, td) {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid #a48c5c;
+  overflow-wrap: normal;
+  text-align: left;
+  vertical-align: top;
+}
+.text blockquote {
+  margin-inline: 0;
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--crimson);
+}
+.text hr {
+  border: 0;
+  border-top: 1px solid #a48c5c;
+}

@@ -1,0 +1,23 @@
+.group {
+  margin-top: var(--space-5);
+}
+.group h3 {
+  color: var(--frost);
+  font-size: 1.0625rem;
+}
+.group ul {
+  padding: 0;
+  list-style: none;
+}
+.group li {
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid #55585e;
+}
+.group a {
+  display: inline-block;
+  color: #ffdf9e;
+}
+.group span {
+  display: block;
+  line-height: 1.3;
+}

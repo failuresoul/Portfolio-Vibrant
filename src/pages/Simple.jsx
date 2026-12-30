@@ -10,7 +10,6 @@ export default function Simple() {
 
   return (
     <div className={page.section}>
-      <title>{`Simple version | ${realm.name}`}</title>
       <h1>Simple version</h1>
       <p className={page.more}>
         <a href={realm.simpleVersion}>Open {realm.simpleVersion}</a>

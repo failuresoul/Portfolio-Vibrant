@@ -2,7 +2,8 @@ import { useTexture } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import { MathUtils } from 'three'
-import { letterTexture, seeded } from './textures.js'
+import { seeded } from './random.js'
+import { letterTexture } from './textures.js'
 
 const WIDTH = 1.25
 const LENGTH = 1.75

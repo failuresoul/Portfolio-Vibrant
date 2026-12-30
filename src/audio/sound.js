@@ -11,6 +11,7 @@ const FILES = {
   fire: 0.8,
   drums: 0.9,
   strike: 0.7,
+  wind: 0.8,
 }
 export const SFX = Object.keys(FILES)
 

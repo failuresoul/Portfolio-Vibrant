@@ -30,8 +30,9 @@
   display: block;
 }
 .location {
+  min-width: 0;
   overflow: hidden;
-  color: var(--gold);
+  color: #e8b75a;
   font: 600 1.0625rem var(--title);
   text-overflow: ellipsis;
   white-space: nowrap;

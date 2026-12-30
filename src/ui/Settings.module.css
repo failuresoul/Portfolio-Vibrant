@@ -27,3 +27,9 @@
   color: var(--ink);
   font: inherit;
 }
+.replay {
+  margin-top: var(--space-5);
+}
+.replay button {
+  color: var(--parchment);
+}

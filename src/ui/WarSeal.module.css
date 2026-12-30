@@ -1,0 +1,37 @@
+.seal {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.seal svg {
+  flex: none;
+  width: 5.5rem;
+  filter: drop-shadow(0 3px 4px rgb(60 30 5 / 45%));
+}
+.seal circle {
+  fill: none;
+  stroke: rgb(0 0 0 / 35%);
+  stroke-width: 2.5;
+}
+.sign {
+  fill: rgb(20 8 5 / 72%);
+}
+.seal strong,
+.seal span {
+  display: block;
+}
+.seal strong {
+  font: 600 1.375rem var(--title);
+}
+.victory {
+  fill: #c08a26;
+}
+.siege {
+  fill: #a02a26;
+}
+.march {
+  fill: #54788c;
+}
+.tourney {
+  fill: #4d7a55;
+}
