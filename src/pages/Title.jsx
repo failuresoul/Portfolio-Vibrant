@@ -1,6 +1,8 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import realm, { getKingdom, getProjects } from '../lib/content.js'
+import IronButton from '../ui/IronButton.jsx'
 import ProjectEntry from '../ui/ProjectEntry.jsx'
+import SealButton from '../ui/SealButton.jsx'
 import Sigil from '../ui/Sigil.jsx'
 import page from './page.module.css'
 import styles from './Title.module.css'
@@ -8,6 +10,7 @@ import styles from './Title.module.css'
 const forge = getKingdom('iron-forge')
 
 export default function Title() {
+  const navigate = useNavigate()
   return (
     <>
       <title>{`${realm.name} | ${realm.title}`}</title>
@@ -21,10 +24,8 @@ export default function Title() {
           <p className={styles.role}>{realm.role}</p>
           <p className={styles.intro}>{realm.intro}</p>
           <div className={styles.actions}>
-            <Link className={styles.primary} to="/realm">
-              Enter the realm
-            </Link>
-            <Link to="/kingdom/iron-forge">See my projects</Link>
+            <SealButton onClick={() => navigate('/realm')}>Enter the realm</SealButton>
+            <IronButton to="/kingdom/iron-forge">See my projects</IronButton>
           </div>
         </div>
       </section>

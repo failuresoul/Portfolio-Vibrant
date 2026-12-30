@@ -1,11 +1,16 @@
 import { useEffect, useRef } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import realm from '../lib/content.js'
+import { finishedQuests } from '../lib/quests.js'
+import { useGame } from '../store/useGame.js'
+import { notify } from '../store/useToasts.js'
+import Hud from './Hud.jsx'
 import styles from './Layout.module.css'
-import Sigil from './Sigil.jsx'
+import Toasts from './Toast.jsx'
 
 export default function Layout() {
   const { pathname, hash } = useLocation()
+  const visitedKingdoms = useGame((state) => state.visitedKingdoms)
   const main = useRef(null)
   const firstRender = useRef(true)
 
@@ -20,24 +25,21 @@ export default function Layout() {
     firstRender.current = false
   }, [pathname, hash])
 
+  useEffect(() => {
+    const { questLog, finishQuest } = useGame.getState()
+    const finished = finishedQuests(realm.quests, { pathname, visitedKingdoms, kingdomCount: realm.kingdoms.length })
+    for (const id of finished.filter((quest) => !questLog.includes(quest))) {
+      finishQuest(id)
+      notify({ title: 'Quest updated', text: `Finished: ${realm.quests.find((quest) => quest.id === id).title}` })
+    }
+  }, [pathname, visitedKingdoms])
+
   return (
     <>
       <a className={styles.skip} href="#main">
         Skip to content
       </a>
-      <header className={styles.header}>
-        <Link className={styles.brand} to="/">
-          <Sigil />
-          <span>{realm.name}</span>
-        </Link>
-        <nav className={styles.nav} aria-label="Main">
-          <Link to="/kingdom/iron-forge">Projects</Link>
-          <Link to="/realm">Realm</Link>
-          <Link to="/council">About</Link>
-          <a href={realm.cv}>CV</a>
-          <a href={realm.simpleVersion}>Simple version</a>
-        </nav>
-      </header>
+      <Hud />
       <main id="main" ref={main} tabIndex={-1}>
         <Outlet />
       </main>
@@ -57,6 +59,7 @@ export default function Layout() {
           <Link to="/credits">Credits</Link>
         </nav>
       </footer>
+      <Toasts />
     </>
   )
 }

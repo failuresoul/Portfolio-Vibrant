@@ -1,0 +1,23 @@
+.card {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--space-4);
+  min-height: 19rem;
+  padding: var(--space-6) var(--space-4);
+  background: radial-gradient(ellipse at 50% 45%, rgb(122 30 30 / 55%), transparent 65%), #0b0b0d;
+  text-align: center;
+}
+.number {
+  color: var(--frost);
+  font: 600 1rem var(--title);
+}
+.title {
+  color: var(--gold);
+  font-size: clamp(1.75rem, 5vw, 3rem);
+}
+.line {
+  width: min(24rem, 80%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}

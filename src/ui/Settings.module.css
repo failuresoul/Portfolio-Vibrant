@@ -1,0 +1,29 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+  min-height: 3.25rem;
+  border-top: 1px solid rgb(42 33 24 / 30%);
+}
+.row input,
+.row select {
+  accent-color: var(--crimson);
+  color-scheme: light;
+}
+.row input[type='checkbox'] {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.row input[type='range'] {
+  width: 12rem;
+  height: 2rem;
+}
+.row select {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--ink);
+  background: #f5edda;
+  color: var(--ink);
+  font: inherit;
+}

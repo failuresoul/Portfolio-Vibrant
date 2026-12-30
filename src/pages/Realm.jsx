@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { detectQuality } from '../lib/capability.js'
 import realm from '../lib/content.js'
 import { useGame } from '../store/useGame.js'
+import IronButton from '../ui/IronButton.jsx'
 import RealmMap from '../ui/RealmMap.jsx'
 import SceneBoundary from '../ui/SceneBoundary.jsx'
 import styles from './Realm.module.css'
@@ -33,9 +34,11 @@ export default function Realm() {
           </Suspense>
         </SceneBoundary>
       )}
-      <button className={styles.toggle} type="button" onClick={switchMap}>
-        {flat ? 'Show the 3D map' : 'Show the parchment map'}
-      </button>
+      <div className={styles.toggle}>
+        <IronButton onClick={switchMap}>
+          {flat ? 'Show the 3D map' : 'Show the parchment map'}
+        </IronButton>
+      </div>
     </div>
   )
 }

@@ -1,14 +1,10 @@
-:root {
-  --iron: #2b2d31;
-  --night: #141518;
-  --crimson: #7a1e1e;
-  --gold: #d9a441;
-  --frost: #9fb8c8;
-  --parchment: #e8dcc0;
-  --ink: #2a2118;
-  --title: 'Cinzel', Georgia, serif;
-  --body: 'EB Garamond', Georgia, serif;
-  color-scheme: dark;
+html {
+  scroll-padding-top: 5rem;
+}
+
+/* The page behind an open dialog does not scroll */
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 *,
@@ -47,10 +43,36 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--gold);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
 main:focus {
   outline: none;
+}
+
+a[href],
+button,
+select,
+input,
+label {
+  cursor: pointer;
+}
+
+/* Quill and lantern cursors: only with a mouse, and never with reduced motion. Browsers that cannot draw them use the default. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html {
+    cursor: var(--cursor-quill);
+  }
+  a[href],
+  button,
+  select,
+  input,
+  label {
+    cursor: var(--cursor-lantern);
+  }
+}
+
+button:disabled {
+  cursor: not-allowed;
 }

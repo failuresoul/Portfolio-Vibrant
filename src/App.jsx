@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Armory from './pages/Armory.jsx'
 import Battle from './pages/Battle.jsx'
@@ -11,6 +12,8 @@ import Realm from './pages/Realm.jsx'
 import Simple from './pages/Simple.jsx'
 import Title from './pages/Title.jsx'
 import Layout from './ui/Layout.jsx'
+
+const UiKit = lazy(() => import('./pages/dev/UiKit.jsx'))
 
 export default function App() {
   return (
@@ -26,6 +29,7 @@ export default function App() {
         <Route path="chronicle" element={<Chronicle />} />
         <Route path="credits" element={<Credits />} />
         <Route path="simple" element={<Simple />} />
+        <Route path="dev/ui" element={<Suspense fallback={null}><UiKit /></Suspense>} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

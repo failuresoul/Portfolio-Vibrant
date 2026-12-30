@@ -1,0 +1,24 @@
+.panel {
+  --focus: var(--crimson);
+  position: relative;
+  color: var(--ink);
+  filter: drop-shadow(0 6px 14px rgb(0 0 0 / 55%));
+}
+.sheet {
+  padding: clamp(1.75rem, 5vw, 2.75rem);
+  background: radial-gradient(farthest-side at 50% 50%, transparent 72%, rgb(110 70 25 / 38%)), var(--bg-parchment);
+  background-size: auto;
+}
+.sheet a {
+  color: var(--crimson);
+}
+.roll {
+  position: absolute;
+  left: -0.5rem;
+  right: -0.5rem;
+  height: 2rem;
+  margin-top: -1rem;
+  border-radius: 1rem;
+  background: linear-gradient(#8d7345, #f3e8cd 35%, #cbb582 60%, #6d5530);
+  visibility: hidden;
+}

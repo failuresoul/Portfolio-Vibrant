@@ -22,6 +22,7 @@ export const useGame = create(
       setVolumes: (volumes) => set(volumes),
       setDetectedQuality: (quality) => set((state) => (state.qualityChosen ? {} : { quality })),
       setQuality: (quality) => set({ quality, qualityChosen: true }),
+      setAutoQuality: (quality) => set({ quality, qualityChosen: false }),
       visitKingdom: (id) => set((state) => ({ visitedKingdoms: add(state.visitedKingdoms, id) })),
       finishQuest: (id) => set((state) => ({ questLog: add(state.questLog, id) })),
     }),

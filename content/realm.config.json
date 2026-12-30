@@ -181,5 +181,39 @@
   },
   "supervisors": [
     "TODO: names of project supervisors, with their agreement to be listed"
+  ],
+  "quests": [
+    {
+      "id": "forge",
+      "title": "Reach the capital",
+      "text": "Visit The Iron Forge and see the software projects.",
+      "goal": {
+        "path": "/kingdom/iron-forge"
+      }
+    },
+    {
+      "id": "work",
+      "title": "Inspect a finished blade",
+      "text": "Open one project and read how it works.",
+      "goal": {
+        "path": "/works/"
+      }
+    },
+    {
+      "id": "armory",
+      "title": "Count the weapons",
+      "text": "Open the armory to see which tools were used in which project.",
+      "goal": {
+        "path": "/armory"
+      }
+    },
+    {
+      "id": "realm",
+      "title": "Walk the whole realm",
+      "text": "Visit all seven kingdoms.",
+      "goal": {
+        "allKingdoms": true
+      }
+    }
   ]
 }

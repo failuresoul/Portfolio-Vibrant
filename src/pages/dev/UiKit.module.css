@@ -1,0 +1,83 @@
+.kit {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: var(--space-7) clamp(1rem, 4vw, 2.5rem) var(--space-8);
+}
+.kit h1 {
+  color: var(--gold);
+  font-size: var(--text-3xl);
+}
+.lead {
+  margin-top: var(--space-2);
+  color: var(--frost);
+}
+.specimen {
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--iron-light);
+}
+.specimen > h2 {
+  margin-bottom: var(--space-4);
+}
+.pair {
+  display: grid;
+  gap: var(--space-6) var(--space-7);
+}
+.pair > div {
+  min-width: 0;
+}
+.pair > div > h3 {
+  margin-bottom: var(--space-4);
+  color: var(--frost);
+  font: 400 var(--text-md) var(--body);
+}
+.replay {
+  margin-top: var(--space-5);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+.swatches,
+.textures {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.textures {
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  margin-top: var(--space-5);
+}
+.swatches div,
+.textures div {
+  height: 4rem;
+  border: 1px solid var(--iron-light);
+}
+.textures div {
+  height: 11rem;
+}
+.display {
+  color: var(--gold);
+  font: 700 clamp(2rem, 6vw, 3.5rem) / 1.1 var(--display);
+}
+.heading {
+  margin: var(--space-3) 0;
+  font: 600 var(--text-xl) var(--title);
+}
+.tooltip {
+  padding-top: var(--space-7);
+}
+.quests {
+  padding: 0 var(--space-4);
+  background: var(--bg-iron);
+}
+@media (min-width: 56rem) {
+  .pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}

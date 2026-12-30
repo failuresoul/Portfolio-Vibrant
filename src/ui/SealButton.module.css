@@ -1,0 +1,31 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-4) var(--space-1) var(--space-1);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 600 var(--text-lg) / 1.2 var(--title);
+  text-align: left;
+}
+.button svg {
+  flex: none;
+  width: 5.25rem;
+  overflow: visible;
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 55%));
+}
+.button span {
+  padding-bottom: 0.125rem;
+  border-bottom: 1px solid currentcolor;
+}
+.button:hover svg {
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 55%)) brightness(1.18);
+}
+.crack {
+  fill: none;
+  stroke: #210505;
+  stroke-width: 2.5;
+  stroke-dasharray: 1;
+  visibility: hidden;
+}

@@ -1,0 +1,51 @@
+.hanger {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0.5rem 1.25rem 0;
+}
+/* The iron rod */
+.hanger::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 0.75rem;
+  border-radius: 0.375rem;
+  background: linear-gradient(#777a80, var(--iron) 60%, #111);
+  box-shadow: 0 3px 6px rgb(0 0 0 / 50%);
+}
+.swing {
+  transform-origin: 50% 0;
+  filter: drop-shadow(0 8px 10px rgb(0 0 0 / 45%));
+}
+.sway {
+  animation: sway 6s ease-in-out infinite alternate;
+}
+.cloth {
+  padding: 2.25rem clamp(1.75rem, 6vw, 3.5rem) 3.25rem;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 35%), transparent 14%, rgb(255 255 255 / 7%) 32%, transparent 50%, rgb(0 0 0 / 22%) 68%, transparent 84%, rgb(0 0 0 / 35%)),
+    var(--bg-cloth);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 1.75rem), 0 100%);
+}
+.title {
+  color: var(--gold);
+  font: 600 var(--text-2xl) / 1.2 var(--title);
+  text-align: center;
+  text-shadow: 0 2px 3px rgb(0 0 0 / 60%);
+}
+@keyframes sway {
+  from {
+    transform: perspective(40rem) rotateX(0) rotateZ(-0.7deg) skewX(0.6deg);
+  }
+  to {
+    transform: perspective(40rem) rotateX(5deg) rotateZ(0.7deg) skewX(-0.8deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sway {
+    animation: none;
+  }
+}

@@ -3,7 +3,7 @@
   align-items: center;
   gap: 2rem;
   padding: 0 clamp(1rem, 6vw, 6rem) 3rem;
-  background: linear-gradient(var(--iron), var(--night));
+  background: linear-gradient(transparent, var(--night)), var(--bg-iron);
 }
 .banner {
   width: 7rem;
@@ -14,7 +14,7 @@
 }
 .hero h1 {
   color: var(--gold);
-  font: 700 clamp(2.25rem, 7.5vw, 5.5rem) / 1.05 'Cinzel Decorative', var(--title);
+  font: 700 var(--text-hero) / 1.05 var(--display);
 }
 .name {
   margin-top: 1.25rem;
@@ -34,19 +34,6 @@
   align-items: center;
   gap: 1rem 2rem;
   margin-top: 2rem;
-}
-.primary {
-  padding: 0.75rem 1.5rem;
-  background: var(--gold);
-  color: var(--ink);
-  font: 600 1rem var(--title);
-  text-decoration: none;
-}
-.primary:hover {
-  background: var(--parchment);
-}
-.primary:focus-visible {
-  outline-color: var(--parchment);
 }
 .more {
   display: inline-block;
