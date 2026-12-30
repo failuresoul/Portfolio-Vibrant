@@ -16,7 +16,9 @@ export const useGame = create(
       qualityChosen: false, // true once the visitor picks a quality, so detection stops overriding it
       visitedKingdoms: [],
       questLog: [], // ids of finished quests
+      cinematic: false, // true while a cutscene covers the page; not saved
 
+      setCinematic: (cinematic) => set({ cinematic }),
       seeIntro: () => set({ introSeen: true }),
       setSound: (soundOn) => set({ soundOn }),
       setVolumes: (volumes) => set(volumes),

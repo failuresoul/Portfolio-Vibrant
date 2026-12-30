@@ -10,6 +10,7 @@ const FILES = {
   sword: 0.7,
   fire: 0.8,
   drums: 0.9,
+  strike: 0.7,
 }
 export const SFX = Object.keys(FILES)
 
@@ -41,6 +42,14 @@ export async function play(name) {
   if (!isOn() || (name === 'hover' && howls.hover.state() !== 'loaded')) return
   howls[name].play()
 }
+
+// Stops running effects, for example when a cutscene is skipped
+export function stopSfx() {
+  for (const howl of Object.values(howls ?? {})) howl.stop()
+}
+
+// Puts files in the browser cache without creating any audio, so they are ready if the visitor turns sound on
+export const preloadSfx = (names) => names.map((name) => fetch(url(name)).then((response) => response.arrayBuffer()))
 
 function fadeMusic(ms) {
   const howl = track?.howl
@@ -104,7 +113,7 @@ export function initSound() {
       } else {
         setMuted(true)
         track?.howl?.pause()
-        for (const howl of Object.values(howls ?? {})) howl.stop()
+        stopSfx()
       }
     }
     if (state.sfxVolume !== before.sfxVolume && howls) {

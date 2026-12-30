@@ -1,10 +1,18 @@
 {
   "title": "The Lantern Crown",
+  "subtitle": "The Lantern Crown — A Chronicle of Research",
   "simpleVersion": "https://shadikwebsite.netlify.app",
   "cv": "https://shadikwebsite.netlify.app/Nurul_Absar_Shadik_CV.pdf",
   "role": "Software engineer in training. Full-stack, mobile and robotics.",
   "intro": "I'm a third-year Computer Science and Engineering student at KUET in Bangladesh. I build web platforms, mobile apps and robot control software, and I'm open to internships.",
   "lore": "A golden lantern burns above the river, and seven lands keep its light.",
+  "loadingLines": [
+    "The scholars' keep stirs…",
+    "Coals are raked in the Iron Forge…",
+    "The river carries word to the marches…",
+    "Someone is lighting the lantern…",
+    "Snow settles on the bastion wall…"
+  ],
   "flagships": [
     "educore-lms",
     "judgemate",

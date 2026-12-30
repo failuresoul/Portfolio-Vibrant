@@ -11,6 +11,7 @@ import Toasts from './Toast.jsx'
 export default function Layout() {
   const { pathname, hash } = useLocation()
   const visitedKingdoms = useGame((state) => state.visitedKingdoms)
+  const cinematic = useGame((state) => state.cinematic)
   const main = useRef(null)
   const firstRender = useRef(true)
 
@@ -39,11 +40,11 @@ export default function Layout() {
       <a className={styles.skip} href="#main">
         Skip to content
       </a>
-      <Hud />
+      <Hud floating={pathname === '/'} hidden={cinematic} />
       <main id="main" ref={main} tabIndex={-1}>
         <Outlet />
       </main>
-      <footer className={styles.footer} id="contact">
+      <footer className={styles.footer} id="contact" inert={cinematic}>
         <h2>Send a raven</h2>
         <p>Hiring, or want to talk about a project? Email me.</p>
         <ul>

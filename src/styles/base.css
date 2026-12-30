@@ -2,8 +2,9 @@ html {
   scroll-padding-top: 5rem;
 }
 
-/* The page behind an open dialog does not scroll */
-html:has(dialog[open]) {
+/* The page behind an open dialog or a cutscene does not scroll */
+html:has(dialog[open]),
+html:has([data-cinematic='true']) {
   overflow: hidden;
 }
 

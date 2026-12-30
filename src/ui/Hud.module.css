@@ -10,6 +10,18 @@
   background: linear-gradient(rgb(255 255 255 / 7%), transparent 40%, rgb(0 0 0 / 35%)), var(--bg-iron);
   box-shadow: 0 1px 0 var(--gold), 0 6px 18px rgb(0 0 0 / 45%);
 }
+.floating {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+}
+.floating {
+  transition: opacity 0.6s;
+}
+.hidden {
+  opacity: 0;
+}
 .brand {
   display: block;
   width: 2.75rem;
@@ -45,25 +57,15 @@
 .tools {
   display: flex;
 }
-.icon {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--parchment);
-}
-.icon:hover {
-  color: var(--gold);
-}
 @media (min-width: 48rem) {
   .hud {
     position: sticky;
     top: 0;
     grid-template-columns: auto 1fr auto auto;
     column-gap: var(--space-4);
+  }
+  .floating {
+    position: fixed;
   }
   .nav {
     grid-column: auto;
