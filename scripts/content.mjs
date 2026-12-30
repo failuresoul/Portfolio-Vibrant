@@ -1,8 +1,10 @@
-// Loads content/*.json and removes every "TODO: ..." value, so missing facts never reach the browser.
+// Loads content/*.json, removes every "TODO: ..." value and builds the realm, so missing facts never reach the browser.
 import { readFileSync, readdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { buildRealm } from '../src/lib/realm.js'
 
-export const contentDir = resolve(import.meta.dirname, '..', 'content')
+const contentDir = resolve(import.meta.dirname, '..', 'content')
+const contentFiles = () => readdirSync(contentDir).filter((name) => name.endsWith('.json'))
 
 const isTodo = (value) => typeof value === 'string' && value.startsWith('TODO')
 
@@ -20,26 +22,27 @@ export function strip(value, path, todos) {
   return value
 }
 
-export function loadContent() {
+export function loadRealm() {
   const todos = []
   const content = {}
-  for (const file of readdirSync(contentDir).filter((name) => name.endsWith('.json'))) {
+  for (const file of contentFiles()) {
     const name = file.replace('.json', '')
     content[name] = strip(JSON.parse(readFileSync(join(contentDir, file), 'utf8')), name, todos)
   }
-  return { content, todos }
+  const { realm, todos: realmTodos } = buildRealm(content)
+  return { realm, todos: [...todos, ...realmTodos] }
 }
 
-// Makes the cleaned content available as `import content from 'virtual:content'`
-export function contentPlugin() {
-  const id = '\0virtual:content'
+// Makes the finished realm available as `import realm from 'virtual:realm'`
+export function realmPlugin() {
+  const id = '\0virtual:realm'
   return {
-    name: 'lantern-content',
-    resolveId: (source) => (source === 'virtual:content' ? id : undefined),
+    name: 'lantern-realm',
+    resolveId: (source) => (source === 'virtual:realm' ? id : undefined),
     load(source) {
       if (source !== id) return undefined
-      for (const file of readdirSync(contentDir)) this.addWatchFile(join(contentDir, file))
-      return `export default ${JSON.stringify(loadContent().content)}`
+      for (const file of contentFiles()) this.addWatchFile(join(contentDir, file))
+      return `export default ${JSON.stringify(loadRealm().realm)}`
     },
   }
 }

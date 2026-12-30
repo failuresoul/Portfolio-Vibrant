@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
-import ProjectLinks from '../components/ProjectLinks.jsx'
-import { getKingdomOf, getProject, resume } from '../content.js'
+import ProjectLinks from '../ui/ProjectLinks.jsx'
+import realm, { getKingdomOf, getProject } from '../lib/content.js'
 import NotFound from './NotFound.jsx'
 import page from './page.module.css'
 
@@ -22,8 +22,8 @@ export default function Project() {
 
   return (
     <article className={page.section}>
-      <title>{`${project.title} | ${resume.name}`}</title>
-      <Link className={page.back} to={`/realm/${kingdom.id}`}>
+      <title>{`${project.title} | ${realm.name}`}</title>
+      <Link className={page.back} to={`/kingdom/${kingdom.id}`}>
         Back to {kingdom.name}
       </Link>
       <h1>{project.title}</h1>

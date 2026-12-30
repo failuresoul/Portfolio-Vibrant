@@ -1,26 +1,40 @@
+import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import About from '../components/About.jsx'
-import ProjectEntry from '../components/ProjectEntry.jsx'
-import { getKingdom, getProjects, getPublications, resume } from '../content.js'
+import realm, { getBattle, getKingdom, getProjects } from '../lib/content.js'
+import { useGame } from '../store/useGame.js'
+import BattleRow from '../ui/BattleRow.jsx'
+import Education from '../ui/Education.jsx'
+import ProjectEntry from '../ui/ProjectEntry.jsx'
 import NotFound from './NotFound.jsx'
 import page from './page.module.css'
 
 export default function Kingdom() {
   const kingdom = getKingdom(useParams().id)
+  const visitKingdom = useGame((state) => state.visitKingdom)
+  useEffect(() => {
+    if (kingdom) visitKingdom(kingdom.id)
+  }, [kingdom, visitKingdom])
+
   if (!kingdom) return <NotFound />
   const projects = getProjects(kingdom.projects)
-  const publications = getPublications(kingdom.publications)
 
   return (
     <div className={page.section}>
-      <title>{`${kingdom.plain} | ${resume.name}`}</title>
-      <Link className={page.back} to="/#realm">
+      <title>{`${kingdom.plain} | ${realm.name}`}</title>
+      <Link className={page.back} to="/realm">
         Back to the map
       </Link>
       <h1>{kingdom.name}</h1>
       <p className={page.lore}>{kingdom.lore}</p>
 
-      {kingdom.id === 'scholars-keep' && <About />}
+      {kingdom.origin && (
+        <>
+          <Education />
+          <p className={page.more}>
+            <Link to="/council">More about me</Link>
+          </p>
+        </>
+      )}
 
       {projects.length > 0 && (
         <section>
@@ -31,17 +45,12 @@ export default function Kingdom() {
         </section>
       )}
 
-      {publications.length > 0 && (
+      {kingdom.publications.length > 0 && (
         <section>
           <h2>Research</h2>
           <ul className={page.rows}>
-            {publications.map(({ id, title, authors, venue, year, status, summary }) => (
-              <li key={id}>
-                <strong>{title}</strong>
-                {authors.length > 0 && <p>{authors.join(', ')}</p>}
-                <span>{[status, venue, !venue?.includes(year) && year].filter(Boolean).join(', ')}</span>
-                {summary && <p>{summary}</p>}
-              </li>
+            {kingdom.publications.map((id) => (
+              <BattleRow key={id} battle={getBattle(id)} />
             ))}
           </ul>
         </section>

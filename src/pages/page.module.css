@@ -23,6 +23,9 @@
   font-size: 1.3125rem;
   font-style: italic;
 }
+.more {
+  margin-top: 1.5rem;
+}
 .lead {
   margin: 0.5rem 0 2rem;
   color: var(--frost);

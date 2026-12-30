@@ -1,0 +1,33 @@
+.realm {
+  padding: 3rem clamp(0rem, 3vw, 3rem) 4rem;
+  text-align: center;
+}
+.realm h1 {
+  color: var(--gold);
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+.realm nav {
+  text-align: left;
+}
+.lore {
+  margin: 0.5rem 1rem 2rem;
+  color: var(--frost);
+}
+.loading {
+  height: min(70svh, 44rem);
+  background: var(--iron);
+  display: grid;
+  place-items: center;
+}
+.toggle {
+  margin-top: 1.5rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--gold);
+  background: none;
+  color: var(--parchment);
+  font: inherit;
+  cursor: pointer;
+}
+.toggle:hover {
+  color: var(--gold);
+}

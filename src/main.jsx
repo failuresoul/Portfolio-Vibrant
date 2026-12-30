@@ -8,6 +8,10 @@ import '@fontsource/eb-garamond/latin-600.css'
 import '@fontsource/cinzel-decorative/latin-700.css'
 import './styles/base.css'
 import App from './App.jsx'
+import { detectQuality } from './lib/capability.js'
+import { useGame } from './store/useGame.js'
+
+useGame.getState().setDetectedQuality(detectQuality())
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

@@ -1,5 +1,5 @@
-import { loadContent } from './content.mjs'
+import { loadRealm } from './content.mjs'
 
-const { todos } = loadContent()
+const { todos } = loadRealm()
 console.log(`TODO: ${todos.length} missing facts, hidden on the site`)
 for (const todo of todos) console.log(`  TODO ${todo}`)

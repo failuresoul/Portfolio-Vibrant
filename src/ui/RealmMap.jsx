@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { realm } from '../content.js'
+import realm from '../lib/content.js'
 import styles from './RealmMap.module.css'
 
 const icons = {
@@ -36,9 +36,9 @@ export default function RealmMap() {
         </g>
       </svg>
       <ul>
-        {realm.kingdoms.map(({ id, name, plain, icon, capital, x, y }) => (
+        {realm.kingdoms.map(({ id, name, plain, icon, capital, position: { x, y } }) => (
           <li key={id} style={{ left: `${x}%`, top: `${y}%` }}>
-            <Link className={capital ? styles.capital : styles.place} to={`/realm/${id}`}>
+            <Link className={capital ? styles.capital : styles.place} to={`/kingdom/${id}`}>
               <svg viewBox="0 0 56 56" aria-hidden="true">
                 <path d={icons[icon]} fillRule="evenodd" />
               </svg>
