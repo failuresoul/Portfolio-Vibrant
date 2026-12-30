@@ -1,0 +1,68 @@
+{
+  "title": "The Lantern Crown",
+  "simpleVersion": "https://shadikwebsite.netlify.app",
+  "cv": "https://shadikwebsite.netlify.app/Nurul_Absar_Shadik_CV.pdf",
+  "role": "Software engineer in training. Full-stack, mobile and robotics.",
+  "intro": "I'm a third-year Computer Science and Engineering student at KUET in Bangladesh. I build web platforms, mobile apps and robot control software, and I'm open to internships.",
+  "lore": "A golden lantern burns above the river, and seven lands keep its light.",
+  "flagships": ["educore-lms", "judgemate", "campushive"],
+  "kingdoms": [
+    {
+      "id": "iron-forge",
+      "name": "The Iron Forge",
+      "plain": "Software projects",
+      "lore": "The capital of the realm. Its fires never go out, and everything made here has to work.",
+      "x": 50, "y": 47, "icon": "forge", "capital": true,
+      "projects": ["educore-lms", "judgemate", "campushive", "confpulse", "niryo-robot", "garmentguard", "sylhet-association", "fitconnectpro", "tiny-computer", "churn-prediction"],
+      "publications": []
+    },
+    {
+      "id": "scholars-keep",
+      "name": "Scholars' Keep",
+      "plain": "About, education and skills",
+      "lore": "The oldest tower on the river, where the lantern was first lit.",
+      "x": 22, "y": 28, "icon": "keep",
+      "projects": [], "publications": []
+    },
+    {
+      "id": "healing-springs",
+      "name": "The Healing Springs",
+      "plain": "Rehabilitation games",
+      "lore": "Warm water under the hills, where tired hands learn to move again.",
+      "x": 79, "y": 30, "icon": "spring",
+      "projects": ["muvi-rehab"], "publications": ["emg-webcam-rehabilitation"]
+    },
+    {
+      "id": "quantvale",
+      "name": "Quantvale",
+      "plain": "Model quantization study",
+      "lore": "A valley of careful weighers, who ask how much can be taken away before the truth bends.",
+      "x": 78, "y": 73, "icon": "scales",
+      "projects": ["qwen-quantization"], "publications": ["qwen-precision-study"]
+    },
+    {
+      "id": "bastion-of-guardrails",
+      "name": "Bastion of Guardrails",
+      "plain": "LLM safety",
+      "lore": "A wall that must hold, whatever alphabet the stranger at the gate writes in.",
+      "x": 51, "y": 13, "icon": "wall",
+      "projects": [], "publications": ["scriptguard"]
+    },
+    {
+      "id": "bangla-marches",
+      "name": "The Bangla Marches",
+      "plain": "Bangla language processing",
+      "lore": "Borderlands where two banners are raised for the same tongue.",
+      "x": 20, "y": 69, "icon": "banner",
+      "projects": [], "publications": ["blp-2027-task-1", "blp-2027-task-2"]
+    },
+    {
+      "id": "jute-fields",
+      "name": "Jute Fields of Ashar",
+      "plain": "Crop disease detection",
+      "lore": "Tall green fields in the monsoon month, watched leaf by leaf.",
+      "x": 49, "y": 85, "icon": "leaf",
+      "projects": [], "publications": ["jute-disease-detection"]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Assistant General Secretary",
+    "org": "KMiNDs, KUET Machine Intelligence and Data Science Community",
+    "start": "2026",
+    "end": "Present",
+    "summary": "Organize workshops, AI study circles and machine learning competitions with the committee.",
+    "logo": "kminds_logo.webp"
+  },
+  {
+    "title": "Assistant Contest Manager",
+    "org": "SGIPC, Special Group Interested in Programming Contest",
+    "start": "2026",
+    "end": "Present",
+    "summary": "Coordinate contest logistics, judge systems, test case checks and contestant support.",
+    "logo": "sgipc_logo.webp"
+  },
+  {
+    "title": "Batch Representative (2K22)",
+    "org": "HACK, Hardware Acceleration Club of KUET",
+    "start": "2026",
+    "end": "Present",
+    "summary": "Coordinate embedded hardware events and Arduino sessions.",
+    "logo": "hack_logo.webp"
+  },
+  {
+    "title": "Event Coordinator",
+    "org": "IEEE Computer Society, KUET Student Branch",
+    "start": "2026",
+    "end": "Present",
+    "summary": "Coordinate the events of the student branch.",
+    "logo": "ieee_cs_logo.webp"
+  },
+  {
+    "title": "Assistant General Secretary",
+    "org": "Sylhet Association of KUET",
+    "start": "2026",
+    "end": "Present",
+    "summary": "Serve the community of students from the Sylhet region, and built the association's website.",
+    "logo": "sylhet_association_logo.webp"
+  }
+]

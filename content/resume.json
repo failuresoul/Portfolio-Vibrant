@@ -1,0 +1,279 @@
+{
+  "name": "Nurul Absar Shadik",
+  "email": "nurulabsarshadik65@gmail.com",
+  "address": "KUET, Khulna, Bangladesh",
+  "pdf": "/Nurul_Absar_Shadik_CV.pdf",
+  "profiles": [
+    "https://shadikwebsite.netlify.app",
+    "https://github.com/failuresoul",
+    "https://www.linkedin.com/in/nurul-absar-shadik-01143b373/",
+    "https://www.kaggle.com/nurulabsarshadik"
+  ],
+  "summary": "Third-year Computer Science and Engineering undergraduate at KUET, seeking research assistant and internship roles in machine learning and language models. Experience in model evaluation, computer vision and full-stack development.",
+  "researchInterests": [
+    "How quantization changes the accuracy of small language models",
+    "Whether LLM guardrails hold when the same request is written in another script",
+    "Bangla language processing, through shared tasks such as BLP-2027"
+  ],
+  "education": [
+    {
+      "degree": "B.Sc. in Computer Science and Engineering",
+      "school": "Khulna University of Engineering & Technology (KUET)",
+      "place": "Khulna, Bangladesh",
+      "start": "Oct 2023",
+      "end": "2027 (expected)",
+      "grade": "CGPA 3.64 / 4.00"
+    },
+    {
+      "degree": "Higher Secondary Certificate (HSC), Science",
+      "school": "Jalalabad Cantonment Public School and College",
+      "place": "Sylhet, Bangladesh",
+      "start": "2020",
+      "end": "2022",
+      "grade": "GPA 5.00 / 5.00"
+    },
+    {
+      "degree": "Secondary School Certificate (SSC), Science",
+      "school": "Rukeya Khatun Lyceum School",
+      "place": "Barlekha, Moulvibazar, Bangladesh",
+      "start": "2018",
+      "end": "2020",
+      "grade": "GPA 5.00 / 5.00, General Scholarship"
+    }
+  ],
+  "cvResearch": [
+    {
+      "id": "emg-webcam-rehabilitation",
+      "bullets": [
+        "Building a home stroke rehabilitation prototype with faculty at KUET and the University of Southern Queensland.",
+        "Combines webcam hand tracking and a muscle sensor to control nine adaptive games. Not yet tested with patients."
+      ]
+    },
+    {
+      "id": "qwen-precision-study",
+      "bullets": [
+        "Evaluated the base and instruct models at four precisions on all 1,319 GSM8K test questions.",
+        "Found that 4-bit loading cut the model from 5.9 GB to 1.1 GB, while instruct accuracy went from 85.1% to 84.3%."
+      ]
+    },
+    {
+      "id": "scriptguard",
+      "bullets": [
+        "Testing whether safety guardrails still hold when the same request is written in a different script."
+      ]
+    }
+  ],
+  "cvSharedTasks": "Competing in BLP-2027 Task 1 and Task 2 on Bangla language processing.",
+  "cvProjects": [
+    {
+      "slug": "educore-lms",
+      "bullets": [
+        "Led the team, and reviewed and merged branches through pull requests with required checks.",
+        "Built JWT authentication, user management and role dashboards.",
+        "Set up Docker, deployment to Render and continuous integration with 178 automated tests."
+      ]
+    },
+    {
+      "slug": "confpulse",
+      "bullets": [
+        "Built an iOS app with countdowns to AI conference deadlines, offline access and team tasks synced in real time."
+      ]
+    },
+    {
+      "slug": "judgemate",
+      "bullets": [
+        "Built a self-hosted contest judge that compiles and runs C++, Python and Java submissions in background queue jobs.",
+        "Added admin, problem setter and contestant roles, live scoreboards and contest listings from three platforms."
+      ]
+    },
+    {
+      "slug": "niryo-robot",
+      "bullets": [
+        "Developed vision, hand gesture and voice control (English and Bangla) for a 6-axis arm that sorts objects by color."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "label": "Programming",
+      "items": "Python, C++, C, Java, JavaScript, TypeScript, PHP, SQL, PL/SQL, Swift"
+    },
+    {
+      "label": "Machine learning",
+      "items": "PyTorch, TensorFlow, Keras, Scikit-learn, Pandas, NumPy, Matplotlib, OpenCV, MediaPipe"
+    },
+    {
+      "label": "Web and mobile",
+      "items": "React, Next.js, Node.js, Express.js, FastAPI, Laravel, Spring Boot, Socket.io, Tailwind CSS, Android"
+    },
+    {
+      "label": "Databases and tools",
+      "items": "MySQL, PostgreSQL, Oracle, SQLite, Git, GitHub Actions, Docker, Linux, Kaggle"
+    }
+  ],
+  "languages": "Bengali (native), English (professional working proficiency), Hindi (conversational)",
+  "pageDescriptions": {
+    "home": "Nurul Absar Shadik, Computer Science and Engineering undergraduate at KUET. Projects and research in machine learning, language models and full-stack development.",
+    "projects": "Projects by Nurul Absar Shadik: language models, full-stack web apps, mobile apps and robotics, with code and short case studies.",
+    "research": "Research by Nurul Absar Shadik on small language models, LLM guardrails, Bangla language processing and rehabilitation games.",
+    "resume": "CV of Nurul Absar Shadik, Computer Science and Engineering undergraduate at KUET. Read it online or download the PDF."
+  },
+  "knowsAbout": [
+    "Large language models",
+    "Model quantization",
+    "LLM safety",
+    "Bangla natural language processing",
+    "Full-stack web development"
+  ],
+  "home": {
+    "intro": "CSE undergraduate at KUET working on LLM safety, Bangla NLP and efficient models, and the full-stack tools around them.",
+    "links": [
+      {
+        "id": "github",
+        "label": "GitHub",
+        "href": "https://github.com/failuresoul"
+      },
+      {
+        "id": "linkedin",
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/nurul-absar-shadik-01143b373/"
+      },
+      {
+        "id": "email",
+        "label": "Email",
+        "href": "mailto:nurulabsarshadik65@gmail.com"
+      },
+      {
+        "id": "scholar",
+        "label": "Google Scholar",
+        "href": "TODO: Google Scholar profile URL"
+      }
+    ],
+    "about": {
+      "paragraphs": [
+        "I'm a third-year Computer Science and Engineering student at KUET in Bangladesh. I study how well small language models keep their accuracy when they are compressed. I'm also interested in LLM security, and I'm competing in the BLP-2027 shared tasks on Bangla language processing.",
+        "With a teammate, I'm building MuVi Rehab, a prototype that helps people practice arm and hand movements at home after a stroke, using a webcam and an optional muscle sensor. I also built JudgeMate, a programming contest judge that runs C++, Python and Java code.",
+        "I'm looking for a research assistant position or an internship in machine learning and language models. If that fits your group, please email me."
+      ],
+      "profiles": [
+        {
+          "id": "codeforces",
+          "label": "Codeforces",
+          "url": "https://codeforces.com/profile/failure_soul"
+        },
+        {
+          "id": "atcoder",
+          "label": "AtCoder",
+          "url": "https://atcoder.jp/users/failure_soul"
+        },
+        {
+          "id": "codechef",
+          "label": "CodeChef",
+          "url": "https://www.codechef.com/users/failure_soul"
+        },
+        {
+          "id": "leetcode",
+          "label": "LeetCode",
+          "url": "https://leetcode.com/u/ajolbelai_absar/"
+        }
+      ]
+    },
+    "skills": [
+      {
+        "label": "ML and NLP",
+        "items": [
+          "PyTorch",
+          "TensorFlow",
+          "Keras",
+          "Scikit-learn",
+          "Pandas",
+          "NumPy",
+          "Matplotlib",
+          "OpenCV",
+          "MediaPipe",
+          "Ollama"
+        ]
+      },
+      {
+        "label": "Languages",
+        "items": [
+          "Python",
+          "Java",
+          "TypeScript",
+          "JavaScript",
+          "PHP",
+          "PL/SQL",
+          "Swift",
+          "C++",
+          "C"
+        ]
+      },
+      {
+        "label": "Web and backend",
+        "items": [
+          "React",
+          "Next.js",
+          "Tailwind CSS",
+          "Node.js",
+          "Express",
+          "Socket.io",
+          "FastAPI",
+          "Spring Boot",
+          "Laravel",
+          "MySQL",
+          "PostgreSQL",
+          "SQLite",
+          "Oracle Database",
+          "Cloud Firestore"
+        ]
+      },
+      {
+        "label": "Tools and infrastructure",
+        "items": [
+          "Docker",
+          "GitHub Actions",
+          "ESP32",
+          "Raspberry Pi",
+          "Git",
+          "Linux"
+        ]
+      }
+    ],
+    "contact": {
+      "title": "Contact",
+      "intro": "Write to me about research assistant positions, internships or any of my projects. You can use this form or email me directly.",
+      "details": [
+        {
+          "label": "Email",
+          "value": "nurulabsarshadik65@gmail.com",
+          "href": "mailto:nurulabsarshadik65@gmail.com"
+        },
+        {
+          "label": "LinkedIn",
+          "value": "Nurul Absar Shadik",
+          "href": "https://www.linkedin.com/in/nurul-absar-shadik-01143b373/"
+        },
+        {
+          "label": "GitHub",
+          "value": "failuresoul",
+          "href": "https://github.com/failuresoul"
+        },
+        {
+          "label": "Facebook",
+          "value": "nurulabsar.shadik",
+          "href": "https://www.facebook.com/nurulabsar.shadik/"
+        },
+        {
+          "label": "Instagram",
+          "value": "shadik_65",
+          "href": "https://www.instagram.com/shadik_65/"
+        },
+        {
+          "label": "Location",
+          "value": "KUET, Khulna, Bangladesh",
+          "href": null
+        }
+      ]
+    }
+  }
+}

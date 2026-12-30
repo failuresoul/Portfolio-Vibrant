@@ -1,0 +1,414 @@
+[
+  {
+    "slug": "scriptguard",
+    "repo": "TODO: GitHub repo name",
+    "title": "ScriptGuard",
+    "oneLiner": "TODO: one sentence on what it does",
+    "category": "Research",
+    "role": "TODO: solo or team",
+    "period": "TODO: dates",
+    "stack": [],
+    "highlights": [],
+    "links": {
+      "demo": null,
+      "paper": null,
+      "video": null
+    },
+    "image": null,
+    "featured": true,
+    "problem": "TODO: problem",
+    "approach": "TODO: approach",
+    "result": "TODO: result"
+  },
+  {
+    "slug": "blp-2027",
+    "repo": "TODO: GitHub repo name",
+    "title": "BLP-2027 shared task",
+    "oneLiner": "TODO: one sentence on the task and your system",
+    "category": "Research",
+    "role": "TODO: solo or team",
+    "period": "TODO: dates",
+    "stack": [],
+    "highlights": [],
+    "links": {
+      "demo": null,
+      "paper": null,
+      "video": null
+    },
+    "image": null,
+    "featured": true,
+    "problem": "TODO: problem",
+    "approach": "TODO: approach",
+    "result": "TODO: rank or score"
+  },
+  {
+    "slug": "qwen-quantization",
+    "repo": "LightReasoner",
+    "title": "Quantization and math reasoning in Qwen2.5-Math",
+    "oneLiner": "Measures how 32, 16, 8 and 4-bit precision change the math accuracy of a 1.5B language model.",
+    "category": "Research",
+    "role": "TODO: solo or team, and supervisor if any",
+    "period": "Nov 2026 – Present",
+    "stack": [
+      "Python",
+      "PyTorch",
+      "Qwen2.5-Math-1.5B",
+      "GSM8K"
+    ],
+    "highlights": [
+      "Ran the base and instruct models at four precisions on all 1,319 GSM8K test questions.",
+      "The instruct model scored between 84.3% and 85.3% at every precision.",
+      "4-bit loading cut the model size in memory from 5.9 GB to 1.1 GB."
+    ],
+    "links": {
+      "demo": null,
+      "paper": null,
+      "video": null
+    },
+    "image": null,
+    "featured": true,
+    "problem": "Lower precision makes a language model smaller, but it can also change its answers. This study measures that effect on math word problems.",
+    "approach": "The same prompt, seed and greedy decoding were used for all eight runs, so only the model version and the precision change.",
+    "result": "Instruct model: 85.1% at 32-bit, 85.3% at 16-bit, 85.2% at 8-bit and 84.3% at 4-bit. Base model: 47.2%, 46.3%, 37.2% and 60.9%."
+  },
+  {
+    "slug": "muvi-rehab",
+    "repo": "emg_cv_game_rehab_website",
+    "title": "MuVi Rehab",
+    "oneLiner": "Research prototype for stroke rehabilitation at home, using webcam hand tracking and an optional muscle sensor.",
+    "category": "Research",
+    "role": "Team of 2, supervised by faculty at KUET and the University of Southern Queensland",
+    "period": "Nov 2026 – Present",
+    "stack": [
+      "TypeScript",
+      "React",
+      "Python",
+      "FastAPI",
+      "MediaPipe",
+      "ESP32",
+      "Ollama"
+    ],
+    "highlights": [
+      "Nine rehabilitation games controlled by hand and arm movement.",
+      "Two engines, a staircase and a Bayesian one, adapt the difficulty, and a safety layer can overrule them.",
+      "Webcam video never leaves the browser."
+    ],
+    "links": {
+      "demo": null,
+      "paper": null,
+      "video": null
+    },
+    "image": null,
+    "featured": true,
+    "problem": "After a stroke, much of the arm and hand practice happens at home. There it is hard to know if a movement was done well, or to keep the exercises at the right level.",
+    "approach": "The browser tracks hand and arm landmarks with MediaPipe. A FastAPI server adapts each game, and a local language model writes a session report in English or Bangla.",
+    "result": "Working research prototype. Validation is in progress, and it has not been tested with patients."
+  },
+  {
+    "slug": "judgemate",
+    "repo": "JudgeMate",
+    "title": "JudgeMate",
+    "oneLiner": "Self-hosted programming contest judge for C++, Python and Java submissions.",
+    "category": "Full-stack",
+    "role": "Solo",
+    "period": "Jul 2026 – Sep 2026",
+    "stack": [
+      "Laravel 12",
+      "PHP",
+      "MySQL",
+      "Blade",
+      "Tailwind CSS"
+    ],
+    "highlights": [
+      "Compiles and runs submissions in background queue jobs.",
+      "Separate admin, problem setter and contestant roles, with live scoreboards.",
+      "Lists contests from Codeforces, AtCoder and CodeChef."
+    ],
+    "links": {
+      "demo": null,
+      "paper": null,
+      "video": null
+    },
+    "image": null,
+    "featured": true,
+    "problem": "A programming contest needs a set of problems, automatic judging and live standings in one place.",
+    "approach": "Laravel handles roles, contests and problems. Each submission becomes a queue job that runs the code against the test cases.",
+    "result": "TODO: who used it, or what it can handle"
+  },
+  {
+    "slug": "campushive",
+    "repo": "CampusHive",
+    "title": "CampusHive",
+    "oneLiner": "Academic management platform with separate portals for admins, teachers and students.",
+    "category": "Full-stack",
+    "role": "Team project",
+    "period": "Jun 2026 – Jul 2026",
+    "stack": [
+      "React",
+      "Node.js",
+      "Express",
+      "Socket.io",
+      "Sequelize",
+      "MySQL"
+    ],
+    "highlights": [
+      "Teachers start live quizzes, and students take them in real time over Socket.io.",
+      "In LabTrack, students submit lab reports and teachers grade them with written feedback.",
+      "Admins import students in bulk from a CSV file, and roll numbers are created automatically."
+    ],
+    "links": {
+      "demo": null,
+      "paper": null,
+      "video": null
+    },
+    "image": null,
+    "featured": false,
+    "problem": "Courses, lab reports, quizzes and notices are usually spread over different tools.",
+    "approach": "A React front end and an Express REST API share one database, with JWT login and role checks. Socket.io carries the live quizzes.",
+    "result": "TODO: who used it, or course outcome"
+  },
+  {
+    "slug": "educore-lms",
+    "repo": "Educore-LMS",
+    "title": "EduCore LMS",
+    "oneLiner": "Learning management system with courses, assignments, quizzes and forums, built with Spring Boot.",
+    "category": "Full-stack",
+    "role": "Team lead, 3 people",
+    "period": "Nov 2026 – Dec 2026",
+    "stack": [
+      "Java 21",
+      "Spring Boot",
+      "PostgreSQL",
+      "Docker",
+      "GitHub Actions"
+    ],
+    "highlights": [
+      "I built the JWT security, error handling, user management and role dashboards.",
+      "178 automated tests run on every change.",
+      "I set up Docker, continuous integration and deployment to Render."
+    ],
+    "links": {
+      "demo": null,
+      "paper": null,
+      "video": null
+    },
+    "image": null,
+    "featured": false,
+    "problem": "A course needs materials, assignments, quizzes and progress tracking with different rights for admins, teachers and students.",
+    "approach": "The REST API uses Spring Boot, PostgreSQL and stateless JWT login. The team split the modules and merged through pull requests with required checks.",
+    "result": "121 unit tests and 57 integration tests pass, and the app deploys to Render from the main branch."
+  },
+  {
+    "slug": "confpulse",
+    "repo": "ConfPulse",
+    "title": "ConfPulse",
+    "oneLiner": "iOS app that tracks AI conference deadlines and shared tasks for research teams.",
+    "category": "Mobile",
+    "role": "Solo, course project",
+    "period": "Nov 2026 – Dec 2026",
+    "stack": [
+      "Swift",
+      "SwiftUI",
+      "Firebase Auth",
+      "Cloud Firestore"
+    ],
+    "highlights": [
+      "Live countdowns to conference deadlines, with an offline copy of the list.",
+      "Team leaders assign a task to one, several or all members in one step.",
+      "Tasks and links sync in real time through Firestore."
+    ],
+    "links": {
+      "demo": null,
+      "paper": null,
+      "video": null
+    },
+    "image": null,
+    "featured": false,
+    "problem": "Research teams track conference deadlines, tasks and papers in separate places.",
+    "approach": "The app uses SwiftUI with MVVM and async/await. Firestore listeners keep teams, tasks and links up to date. The only third-party package is the Firebase SDK.",
+    "result": "I submitted it as my Mobile Computing Laboratory project (CSE 3218)."
+  },
+  {
+    "slug": "niryo-robot",
+    "repo": "Niryo-Robot",
+    "title": "Niryo Ned robot control",
+    "oneLiner": "Vision, hand gesture and voice control for a 6-axis Niryo Ned robotic arm.",
+    "category": "Robotics",
+    "role": "Team of 4, course project",
+    "period": "Jul 2026 – Sep 2026",
+    "stack": [
+      "Python",
+      "OpenCV",
+      "MediaPipe",
+      "pyniryo2",
+      "Raspberry Pi"
+    ],
+    "highlights": [
+      "Picks objects and sorts them into red, green and blue bins without human help.",
+      "Four hand gestures control the robot through a phone camera.",
+      "Voice commands work in English and Bangla."
+    ],
+    "links": {
+      "demo": null,
+      "paper": null,
+      "video": null
+    },
+    "image": null,
+    "featured": false,
+    "problem": "TODO: why the team built three ways to control the arm",
+    "approach": "Three separate programs control the same robot over Wi-Fi: a vision loop on the robot, gesture control on a laptop and voice control on a Raspberry Pi 5.",
+    "result": "TODO: demo outcome or success rate"
+  },
+  {
+    "slug": "tiny-computer",
+    "repo": "Tiny_Computer",
+    "title": "Tiny computer",
+    "oneLiner": "Small computer built in Logisim from NOT, AND and OR gates, with its own ALU and instructions.",
+    "category": "Systems",
+    "role": "Solo, course project",
+    "period": "TODO: when you built it (uploaded Apr 2025)",
+    "stack": [
+      "Logisim",
+      "Digital logic"
+    ],
+    "highlights": [
+      "Multiplies with Booth's algorithm.",
+      "Runs instructions such as add, subtract, AND, OR, NOT, shift and jump."
+    ],
+    "links": {
+      "demo": null,
+      "paper": null,
+      "video": null
+    },
+    "image": null,
+    "featured": false,
+    "problem": "TODO: course and assignment goal",
+    "approach": "The ALU and control circuits are drawn gate by gate, and programs are loaded into memory as hex code.",
+    "result": "TODO: result"
+  },
+  {
+    "slug": "garmentguard",
+    "repo": "GarmentGuard_DB",
+    "title": "GarmentGuard",
+    "oneLiner": "Compliance database for garment factories, with audits, salaries and worker grievances.",
+    "category": "Full-stack",
+    "role": "Solo",
+    "period": "Jul 2026",
+    "stack": [
+      "Oracle Database",
+      "PL/SQL",
+      "PHP"
+    ],
+    "highlights": [
+      "Triggers calculate net salaries and keep a grievance audit log.",
+      "PL/SQL functions compute a compliance score for each factory.",
+      "Five user roles, from factory worker to buyer representative."
+    ],
+    "links": {
+      "demo": null,
+      "paper": null,
+      "video": null
+    },
+    "image": null,
+    "featured": false,
+    "problem": "Garment factories must track safety audits, equipment, salaries and complaints for inspectors and buyers.",
+    "approach": "The main rules live in the Oracle database as procedures, functions and triggers, with a PHP interface on top.",
+    "result": "TODO: result"
+  },
+  {
+    "slug": "churn-prediction",
+    "repo": "Churn-Prediction-by-using-ANN",
+    "title": "Customer churn prediction",
+    "oneLiner": "Learning project: a small neural network that predicts which bank customers will leave.",
+    "category": "Research",
+    "role": "Solo",
+    "period": "Jul 2025",
+    "stack": [
+      "Python",
+      "TensorFlow",
+      "Keras",
+      "Scikit-learn",
+      "Pandas"
+    ],
+    "highlights": [
+      "Network with two hidden layers, trained with early stopping.",
+      "About 85% validation accuracy on a 20% hold-out split."
+    ],
+    "links": {
+      "demo": null,
+      "paper": null,
+      "video": null
+    },
+    "image": null,
+    "featured": false,
+    "problem": "I was new to machine learning and built this to learn how a neural network handles a classification task.",
+    "approach": "I encoded and scaled the customer table, then trained a dense network in Keras and logged the runs with TensorBoard.",
+    "result": "About 85% validation accuracy."
+  },
+  {
+    "slug": "fitconnectpro",
+    "repo": "FitConnectPro_Android",
+    "repoLabel": "Code (Android)",
+    "moreRepos": [
+      {
+        "label": "Code (Desktop)",
+        "repo": "FitConnectPro_desktop"
+      }
+    ],
+    "title": "FitConnectPro",
+    "oneLiner": "Gym management app for Android and desktop, with admin, trainer and member dashboards.",
+    "category": "Mobile",
+    "role": "Solo",
+    "period": "Dec 2025 – Jan 2026",
+    "stack": [
+      "Java",
+      "Android",
+      "JavaFX",
+      "SQLite"
+    ],
+    "highlights": [
+      "Trainers create workout and meal plans, and members log their progress.",
+      "Members can add friends and message each other."
+    ],
+    "links": {
+      "demo": null,
+      "paper": null,
+      "video": null
+    },
+    "image": null,
+    "featured": false,
+    "problem": "TODO: problem",
+    "approach": "The desktop version uses JavaFX and the Android version uses native Java screens. Both store their data in SQLite.",
+    "result": "TODO: result"
+  },
+  {
+    "slug": "sylhet-association",
+    "repo": "Sylhet-Association-Of-KUET_Website",
+    "title": "Sylhet Association of KUET website",
+    "oneLiner": "Community website for students from the Sylhet region at KUET.",
+    "category": "Full-stack",
+    "role": "Solo",
+    "period": "Apr 2026 – Jun 2026",
+    "stack": [
+      "PHP",
+      "MySQL",
+      "JavaScript",
+      "CSS"
+    ],
+    "highlights": [
+      "Membership applications with photo upload and admin approval.",
+      "Fundraising campaigns with donation receipts that admins verify.",
+      "Admin dashboard for notices, events, jobs and gallery."
+    ],
+    "links": {
+      "demo": null,
+      "paper": null,
+      "video": null
+    },
+    "image": null,
+    "featured": false,
+    "problem": "The association needed one place for notices, membership, fundraising and emergency contacts.",
+    "approach": "The site uses plain PHP with PDO and a MySQL database with 10 tables. It has a public part and an admin area.",
+    "result": "TODO: is it live, and how many members use it"
+  }
+]
