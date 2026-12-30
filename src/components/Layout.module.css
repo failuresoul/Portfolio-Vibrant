@@ -1,0 +1,66 @@
+.skip {
+  position: absolute;
+  left: -999px;
+  z-index: 2;
+  padding: 0.5rem 1rem;
+  background: var(--parchment);
+  color: var(--ink);
+}
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+}
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 0.75rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--iron);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--parchment);
+  font: 600 1rem var(--title);
+  text-decoration: none;
+}
+.brand svg {
+  width: 2rem;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+.nav a {
+  padding: 0.5rem 0;
+  color: var(--parchment);
+  text-decoration: none;
+}
+.nav a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+.footer {
+  padding: 4rem 1rem;
+  background: var(--crimson);
+  text-align: center;
+}
+.footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 2.5rem;
+  margin-top: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.footer li {
+  overflow-wrap: anywhere;
+}
+.footer a {
+  color: #fff;
+}

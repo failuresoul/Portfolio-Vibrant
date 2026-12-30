@@ -4,6 +4,9 @@
 A cinematic, game-like showcase portfolio for Nurul Absar Shadik (CSE undergrad, KUET, Bangladesh; ML, LLM safety, Bangla NLP).
 His professional site is https://shadikwebsite.netlify.app — this one is the spectacular companion. It must always link back to it.
 
+## Priority
+Main audience: companies and hiring managers. Lead with production engineering: live demos, tests, CI/CD, architecture, role in the team. The Iron Forge is the capital of the realm. Research is secondary: show the known facts briefly and don't ask for the missing ones.
+
 ## Concept (original IP — never copy any film, series or game)
 Dark medieval epic. The visitor explores a realm on a 3D war table. Kingdoms = his work:
 - Scholars' Keep (KUET) — origin, education, About

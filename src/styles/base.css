@@ -1,0 +1,56 @@
+:root {
+  --iron: #2b2d31;
+  --night: #141518;
+  --crimson: #7a1e1e;
+  --gold: #d9a441;
+  --frost: #9fb8c8;
+  --parchment: #e8dcc0;
+  --ink: #2a2118;
+  --title: 'Cinzel', Georgia, serif;
+  --body: 'EB Garamond', Georgia, serif;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--parchment);
+  font: 400 1.1875rem/1.55 var(--body);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--title);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+a {
+  color: var(--gold);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
